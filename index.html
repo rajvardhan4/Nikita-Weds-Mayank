@@ -107,6 +107,13 @@
   // Fetch the whole video ahead of the tap. Phones ignore preload="auto" on
   // mobile data, and a file already here starts at once.
   const direct = () => { film.src = film.dataset.src; };
+  // A browser that cannot play the fetched copy says so here, well before the tap.
+  film.addEventListener('error', () => {
+    if (!film.src.startsWith('blob:')) return;
+    direct();
+    film.load();
+    if (document.body.dataset.state === 'opening') film.play().catch(rest);
+  });
   const arrived = fetch(film.dataset.src)
     .then((res) => (res.ok ? res.blob() : Promise.reject()))
     .then((file) => { film.src = URL.createObjectURL(file); })
@@ -131,7 +138,10 @@
     if (calm) return rest();
     watch(2500);
     arrived.then(() => film.play())
-      .catch(() => { direct(); return film.play(); })
+      .catch(() => {
+        if (film.src.startsWith('blob:')) direct();
+        return film.play();
+      })
       .catch(rest);
   });
   // Never leave a guest waiting: if the video does not move, just open the page.
