@@ -11,7 +11,7 @@
   --gold: #d9a85a;
   --pale: #fdf0cf;
   --ivory: #fbf0d9;
-  --ink: #19347a;     /* dark blue: the couple's names, the dates and all small text */
+  --ink: #220c1c;     /* the dates and all small text, as in the invitation video */
   --brown: #533007;   /* the headings, as in the invitation video */
   /* Phones: the full width. Wide screens: a column. */
   --screen: 100vh;
@@ -126,7 +126,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 
 /* names */
 .names { background: #e7dccb; }
-.names h2 { color: var(--ink); font-size: calc(var(--w) * .118); white-space: nowrap; }
+.names h2 { color: #14265f; font-size: calc(var(--w) * .118); white-space: nowrap; }
 .names .kin { margin-top: 1.5%; font-size: calc(var(--w) * .048); line-height: 1.4; }
 .names .weds { font: 400 calc(var(--w) * .075)/1 Title, serif; color: var(--ink); margin: 5% 0; display: flex; align-items: center; gap: 4%; }
 .names .weds::before, .names .weds::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, #b9812e00, #b9812e); }
@@ -207,7 +207,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 /* pratibhoj */
 .feast { background: linear-gradient(#ddd5ee, #ecd3e3 34%, #fbd5cc 62%, #fee6c4 80%); color: var(--ink); }
 .feast .where { margin-top: 7%; font-size: calc(var(--w) * .05); }
-.feast .where b { display: block; font: 400 calc(var(--w) * .092)/1.2 Title, serif; color: var(--ink); }
+.feast .where b { display: block; font: 400 calc(var(--w) * .092)/1.2 Title, serif; color: #33343b; }
 .maps { display: inline-flex; align-items: center; gap: .5em; margin-top: 5%; min-height: 52px; padding: 0 1.4em; color: var(--ink); text-decoration: none; border-radius: 99px; background: linear-gradient(#fdf0cf, #f0cd8a); box-shadow: 0 0 0 3px #fff5e3, 0 0 0 5px #d9a85a; }
 .feast .scene { margin-top: 7%; }
 .feast { padding-bottom: 14%; }
