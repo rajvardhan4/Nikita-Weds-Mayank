@@ -164,15 +164,15 @@ h2 { font-size: calc(var(--w) * .155); color: var(--red); }
 
 /* mayra */
 .mayra { background: #fbf2e5; }
-.mayra .scene { margin-top: 3%; }
+.mayra .scene { margin-top: 9%; }
 .mayra .front { position: absolute; inset: 0; width: 100%; clip-path: inset(82% 0 0); }
-.mayra .kalash { position: absolute; bottom: 10%; left: 42%; width: 25%; }
+.mayra .kalash { position: absolute; bottom: 10%; left: 41%; width: 24%; }
 
 /* sangeet */
 .sangeet { background: url(art/jaal.svg) 50% 0 / calc(var(--w) * .2) #d9e9d8; color: var(--ink); padding-bottom: 12%; }
 .sangeet h2, .sangeet .when b { color: #1f6152; }
 .stage { position: relative; z-index: 2; width: 90%; margin: 9% auto 0; aspect-ratio: 1.02; border: calc(var(--w) * .012) solid #b9812e; border-radius: 50% 50% 0 0 / 34% 34% 0 0; overflow: hidden; background: radial-gradient(circle at 50% 40%, #fff3d4, #f3cd84); box-shadow: 0 0 0 calc(var(--w) * .014) #eba9ac, 0 0 0 calc(var(--w) * .022) var(--gold); }
-.stage .music { position: absolute; left: 0; bottom: 5%; width: 88%; transform-origin: 40% 100%; }
+.stage .music { position: absolute; left: 4%; bottom: 9%; width: 92%; }
 .stage::after { content: ""; position: absolute; inset: auto 0 0; height: 8%; background: url(art/border.svg) 0 0 / auto 100% repeat-x; }
 .lamp { position: absolute; z-index: 1; top: 0; width: 13%; transform-origin: 50% 0; animation: swing 3.4s ease-in-out infinite alternate; }
 .lamp:nth-of-type(1) { left: 3%; } .lamp:nth-of-type(2) { right: 3%; animation-delay: -1.7s; }
@@ -182,10 +182,10 @@ h2 { font-size: calc(var(--w) * .155); color: var(--red); }
 .baraat { background: linear-gradient(#fbf0d9 40%, #f5d79a); }
 .baraat .words { padding-top: 43%; } .baraat h2 { font-size: calc(var(--w) * .13); }
 .baraat .frame::before, .baraat .frame::after { bottom: 0; }
-.ride { position: relative; z-index: 2; height: calc(var(--w) * .82); }
+.ride { position: relative; z-index: 2; height: calc(var(--w) * .84); }
 .ride .fort { position: absolute; left: -10%; bottom: 6%; width: 120%; opacity: .32; }
 .ride .ground { position: absolute; inset: auto 0 0; height: 13%; background: linear-gradient(#efc79c, #dfa97e); }
-.ride .horse { position: absolute; left: 4%; bottom: 6%; width: 92%; }
+.ride .horse { position: absolute; left: 4%; bottom: 5%; width: 92%; }
 
 /* pratibhoj */
 .feast { background: linear-gradient(#ddd5ee, #ecd3e3 34%, #fbd5cc 62%, #fee6c4 80%); color: var(--ink); }
