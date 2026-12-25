@@ -2,9 +2,9 @@
 
 The wedding invitation as a web page: tap the gate, it opens with the song, then scroll down through the functions.
 
-- `index.html`: the page, its text (as picture descriptions) and its small script
-- `style.css`: the look
-- `media/`: the gate video, one picture and one short animation per section, and the song, all made from the invitation video
-- `tools/build.py`: makes `media/` again from a new video: `python tools/build.py "path/to/video.mp4"`
+- `index.html`, `style.css`: the page
+- `art/`: the paintings, drawings and fonts
+- `media/36d40897/song.m4a`: the song. The other files there are the pictures of the first version, which the paintings in `art/` were cut from.
+- `tools/royal/`: the working scripts that made `art/`
 
 No build step: Vercel serves the files as they are.
