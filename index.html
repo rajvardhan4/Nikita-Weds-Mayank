@@ -24,22 +24,30 @@
 <noscript><style>.gate,.sound,.hint,.scratch canvas{display:none!important}.rest{display:block!important}.title{opacity:1!important}body{height:auto!important;overflow:auto!important}</style></noscript>
 </head>
 <body data-state="closed">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="ruby" cx=".34" cy=".26" r=".9"><stop offset="0" stop-color="#f0657c"/><stop offset=".4" stop-color="#c1213f"/><stop offset="1" stop-color="#7c0c25"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9b4"/><stop offset=".45" stop-color="#c98f33"/><stop offset=".7" stop-color="#f6dc97"/><stop offset="1" stop-color="#a86f1c"/></linearGradient>
+  <path id="outline" d="M50 88C20 65 5 47 5 28C5 13 16 4 28 4C38 4 46 10 50 19C54 10 62 4 72 4C84 4 95 13 95 28C95 47 80 65 50 88z"/>
+  <g id="heart"><use href="#outline" fill="url(#ruby)" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/><path d="M17 27C17 19 22 14 29 13" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/></g>
+</defs></svg>
 <main>
   <header class="welcome">
-    <img class="palace" src="art/palace.webp" width="1012" height="1920" alt="">
+    <img class="closed" src="media/36d40897/gate-1080.webp" srcset="media/36d40897/gate-720.webp 720w, media/36d40897/gate-1080.webp 1080w" sizes="(min-aspect-ratio: 3/4) 57vh, 100vw" width="1080" height="1920" fetchpriority="high" alt="">
+    <video class="doors" src="media/36d40897/gate.mp4" width="720" height="1280" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+    <img class="opened" src="art/open.webp" width="1080" height="1920" alt="">
     <div class="title">
       <img class="ganesh" src="art/ganesh.webp" width="340" height="490" alt="Shri Ganesh">
       <p>With the blessings of Shri Ganesh</p>
       <h1>Nikita <small>weds</small> Mayank</h1>
     </div>
     <button class="gate" type="button" aria-label="Open the invitation">
-      <span class="leaf"></span><span class="leaf"></span>
-      <span class="crest"><b lang="hi">चावड़ा</b><span class="medal"><i></i></span><span class="tap">Tap to open</span></span>
+      <b lang="hi">चावड़ा</b><span class="tap">Tap to open</span>
     </button>
-    <div class="frame"><img src="art/arch.webp" width="1080" height="700" fetchpriority="high" alt=""></div>
   </header>
 
   <div class="rest">
+  <div class="trail" aria-hidden="true"><div class="faint"></div><div class="drawn"><div></div></div></div>
+  <div class="heart" aria-hidden="true"><svg viewBox="0 0 100 92"><use href="#heart"/></svg></div>
   <section class="s names">
     <div class="words">
       <p class="up">You are invited to the wedding of</p>
@@ -47,9 +55,37 @@
       <p class="weds up">weds</p>
       <div class="up"><h2>Mayank Sisodiya</h2><p class="kin">S/o Mr. Dilip Singh Sisodiya<br>&amp; Mrs. Vandana Kanwar</p></div>
     </div>
-    <div class="scene up"><img class="fade" src="art/elephant.webp" width="1064" height="528" loading="lazy" alt="Royal elephants walking through a garden"></div>
+    <div class="scene walk"><img src="art/elephant.webp" width="1050" height="528" loading="lazy" alt="Royal elephants walking through a garden"><video src="art/elephant.mp4" width="700" height="352" muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
   </section>
 
+  <section class="s haldi">
+    <img class="toran" src="art/toran.webp" width="1080" height="500" loading="lazy" alt="">
+    <div class="words"><h2 class="up">Haldi</h2><svg class="lotus up" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24h72M148 24h72" stroke="#c4913a" stroke-width="2"/><circle cx="76" cy="24" r="3" fill="#c4913a"/><circle cx="144" cy="24" r="3" fill="#c4913a"/><g fill="#ec9ba4" stroke="#c4913a" stroke-width="1.5"><path d="M110 34C90 34 82 26 80 18C92 16 104 22 110 34zM110 34C130 34 138 26 140 18C128 16 116 22 110 34z"/><path d="M110 34C96 28 92 16 94 8C104 12 110 22 110 34zM110 34C124 28 128 16 126 8C116 12 110 22 110 34z"/><path d="M110 34C102 24 102 12 110 2C118 12 118 24 110 34z" fill="#f8c493"/></g></svg><p class="when up"><span>Sunday</span><b class="stop"><svg viewBox="0 0 100 92" aria-hidden="true"><use class="ring" href="#outline"/><use class="full" href="#heart"/></svg><i>24</i></b><span>9:00 AM</span></p><p class="up">January 2027</p></div>
+    <div class="scene"><img class="fade" src="art/haldi.webp" width="1080" height="720" loading="lazy" alt="The bride among marigolds and haldi"></div>
+  </section>
+
+  <section class="s mayra">
+    <div class="words"><h2 class="up">Mayra</h2><svg class="lotus up" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24h72M148 24h72" stroke="#c4913a" stroke-width="2"/><circle cx="76" cy="24" r="3" fill="#c4913a"/><circle cx="144" cy="24" r="3" fill="#c4913a"/><g fill="#ec9ba4" stroke="#c4913a" stroke-width="1.5"><path d="M110 34C90 34 82 26 80 18C92 16 104 22 110 34zM110 34C130 34 138 26 140 18C128 16 116 22 110 34z"/><path d="M110 34C96 28 92 16 94 8C104 12 110 22 110 34zM110 34C124 28 128 16 126 8C116 12 110 22 110 34z"/><path d="M110 34C102 24 102 12 110 2C118 12 118 24 110 34z" fill="#f8c493"/></g></svg><p class="when up"><span>Sunday</span><b class="stop"><svg viewBox="0 0 100 92" aria-hidden="true"><use class="ring" href="#outline"/><use class="full" href="#heart"/></svg><i>24</i></b><span>1:30 PM</span></p><p class="up">January 2027</p></div>
+    <div class="scene"><img class="fade" src="art/mayra.webp" width="1080" height="715" loading="lazy" alt="A Rajasthani palace with a peacock"><img class="kalash left" src="art/kalash.webp" width="324" height="614" loading="lazy" alt="A woman carrying a kalash"><img class="front" src="art/mayra.webp" width="1080" height="715" loading="lazy" alt=""></div>
+  </section>
+
+  <section class="s sangeet">
+    <div class="words"><h2 class="up">Sangeet</h2><svg class="lotus up" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24h72M148 24h72" stroke="#c4913a" stroke-width="2"/><circle cx="76" cy="24" r="3" fill="#c4913a"/><circle cx="144" cy="24" r="3" fill="#c4913a"/><g fill="#ec9ba4" stroke="#c4913a" stroke-width="1.5"><path d="M110 34C90 34 82 26 80 18C92 16 104 22 110 34zM110 34C130 34 138 26 140 18C128 16 116 22 110 34z"/><path d="M110 34C96 28 92 16 94 8C104 12 110 22 110 34zM110 34C124 28 128 16 126 8C116 12 110 22 110 34z"/><path d="M110 34C102 24 102 12 110 2C118 12 118 24 110 34z" fill="#f8c493"/></g></svg><p class="when up"><span>Sunday</span><b class="stop"><svg viewBox="0 0 100 92" aria-hidden="true"><use class="ring" href="#outline"/><use class="full" href="#heart"/></svg><i>24</i></b><span>7:00 PM</span></p><p class="up">January 2027</p></div>
+    <div class="stage up"><img src="art/dance.webp" width="880" height="1228" loading="lazy" alt="Women dancing at the Jodhpur court, a painting of 1725"><video src="art/dance.mp4" width="880" height="1228" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
+  </section>
+
+  <section class="s baraat">
+    <div class="frame"><img src="art/arch.webp" width="1080" height="700" loading="lazy" alt=""></div>
+    <div class="words"><h2 class="up">Baraat Swaagat</h2><svg class="lotus up" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24h72M148 24h72" stroke="#c4913a" stroke-width="2"/><circle cx="76" cy="24" r="3" fill="#c4913a"/><circle cx="144" cy="24" r="3" fill="#c4913a"/><g fill="#ec9ba4" stroke="#c4913a" stroke-width="1.5"><path d="M110 34C90 34 82 26 80 18C92 16 104 22 110 34zM110 34C130 34 138 26 140 18C128 16 116 22 110 34z"/><path d="M110 34C96 28 92 16 94 8C104 12 110 22 110 34zM110 34C124 28 128 16 126 8C116 12 110 22 110 34z"/><path d="M110 34C102 24 102 12 110 2C118 12 118 24 110 34z" fill="#f8c493"/></g></svg><p class="when up"><span>Monday</span><b class="stop"><svg viewBox="0 0 100 92" aria-hidden="true"><use class="ring" href="#outline"/><use class="full" href="#heart"/></svg><i>25</i></b><span>7:30 PM</span></p><p class="up">January 2027</p></div>
+    <div class="ride"><img class="fort" src="art/fort-wide.webp" loading="lazy" alt=""><div class="ground"></div><img class="horse left" src="art/baraat.webp" width="1212" height="726" loading="lazy" alt="The groom on his horse, with musicians leading the baraat"></div>
+  </section>
+
+  <section class="s feast">
+    <div class="words"><h2 class="up">Pratibhoj</h2><svg class="lotus up" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24h72M148 24h72" stroke="#c4913a" stroke-width="2"/><circle cx="76" cy="24" r="3" fill="#c4913a"/><circle cx="144" cy="24" r="3" fill="#c4913a"/><g fill="#ec9ba4" stroke="#c4913a" stroke-width="1.5"><path d="M110 34C90 34 82 26 80 18C92 16 104 22 110 34zM110 34C130 34 138 26 140 18C128 16 116 22 110 34z"/><path d="M110 34C96 28 92 16 94 8C104 12 110 22 110 34zM110 34C124 28 128 16 126 8C116 12 110 22 110 34z"/><path d="M110 34C102 24 102 12 110 2C118 12 118 24 110 34z" fill="#f8c493"/></g></svg><p class="when up"><span>Monday</span><b class="stop"><svg viewBox="0 0 100 92" aria-hidden="true"><use class="ring" href="#outline"/><use class="full" href="#heart"/></svg><i>25</i></b><span>January</span></p><p class="up">2027</p>
+      <p class="where up"><b>Kurja Resort</b>Balsamand, Mandor Road, Jodhpur</p>
+      <a class="maps up" href="https://www.google.com/maps/search/?api=1&amp;query=Kurja%20Resort%20Jodhpur%2C%20Balsamand%2C%20Mandore%2C%20Jodhpur&amp;query_place_id=ChIJP9Qi6-6TQTkRTpRV7wgRNYE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.6 7-11.8a7 7 0 1 0-14 0c0 5.2 7 11.8 7 11.8z"/><circle cx="12" cy="9.6" r="2.5"/></svg>Open in Google Maps</a>
+    </div>
+  </section>
   <section class="s date">
     <div class="words">
       <h2 class="up">The Auspicious Day</h2>
@@ -60,46 +96,8 @@
       </div>
       <p class="days" aria-live="polite"><button type="button">Show the date</button></p>
     </div>
-    <div class="caravan s-in" style="position:relative;overflow:hidden">
-      <div class="sun"></div>
-      <img class="far" src="art/fort.svg" width="1080" height="580" loading="lazy" alt="">
-      <svg class="dune" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q90 20 190 62T400 40V180H0z" fill="#f6d0a4"/><path d="M0 104Q120 66 230 100T400 88V180H0z" fill="#efbf92"/><path d="M0 134Q150 112 400 138V180H0z" fill="#e6ae82"/></svg>
-      <div class="line"><div class="half"><img class="d" src="art/doli.svg" width="560" height="312" alt="The bride's doli, carried by four men"><img class="c" src="art/camel.svg" width="360" height="330" alt="Camel rider"></div><div class="half" aria-hidden="true"><img class="d" src="art/doli.svg" width="560" height="312" alt=""><img class="c" src="art/camel.svg" width="360" height="330" alt=""></div></div>
-    </div>
   </section>
-
-  <section class="s haldi">
-    <img class="toran" src="art/toran.webp" width="1080" height="500" loading="lazy" alt="">
-    <div class="words"><h2 class="up">Haldi</h2><svg class="lotus up" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24h72M148 24h72" stroke="#c4913a" stroke-width="2"/><circle cx="76" cy="24" r="3" fill="#c4913a"/><circle cx="144" cy="24" r="3" fill="#c4913a"/><g fill="#ec9ba4" stroke="#c4913a" stroke-width="1.5"><path d="M110 34C90 34 82 26 80 18C92 16 104 22 110 34zM110 34C130 34 138 26 140 18C128 16 116 22 110 34z"/><path d="M110 34C96 28 92 16 94 8C104 12 110 22 110 34zM110 34C124 28 128 16 126 8C116 12 110 22 110 34z"/><path d="M110 34C102 24 102 12 110 2C118 12 118 24 110 34z" fill="#f8c493"/></g></svg><p class="when up"><span>Sunday</span><b>24</b><span>9:00 AM</span></p><p class="up">January 2027</p></div>
-    <div class="ghoomar up" role="img" aria-label="Women dancing ghoomar"><div><img src="art/ghoomar2.svg" width="300" height="372" alt=""></div><div><img src="art/ghoomar3.svg" width="300" height="372" alt=""></div><div><img src="art/ghoomar1.svg" width="300" height="372" alt=""></div></div>
-    <div class="scene"><img class="fade" src="art/haldi.webp" width="1080" height="720" loading="lazy" alt="The bride among marigolds and haldi"></div>
-  </section>
-
-  <section class="s mayra">
-    <div class="words"><h2 class="up">Mayra</h2><svg class="lotus up" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24h72M148 24h72" stroke="#c4913a" stroke-width="2"/><circle cx="76" cy="24" r="3" fill="#c4913a"/><circle cx="144" cy="24" r="3" fill="#c4913a"/><g fill="#ec9ba4" stroke="#c4913a" stroke-width="1.5"><path d="M110 34C90 34 82 26 80 18C92 16 104 22 110 34zM110 34C130 34 138 26 140 18C128 16 116 22 110 34z"/><path d="M110 34C96 28 92 16 94 8C104 12 110 22 110 34zM110 34C124 28 128 16 126 8C116 12 110 22 110 34z"/><path d="M110 34C102 24 102 12 110 2C118 12 118 24 110 34z" fill="#f8c493"/></g></svg><p class="when up"><span>Sunday</span><b>24</b><span>1:30 PM</span></p><p class="up">January 2027</p></div>
-    <div class="scene"><img class="fade" src="art/mayra.webp" width="1080" height="715" loading="lazy" alt="A Rajasthani palace with a peacock"><img class="kalash left" src="art/kalash.svg" width="194" height="504" loading="lazy" alt="A woman carrying a kalash"><img class="front" src="art/mayra.webp" width="1080" height="715" loading="lazy" alt=""></div>
-  </section>
-
-  <section class="s sangeet">
-    <svg class="lamp" viewBox="0 0 60 190" aria-hidden="true"><path d="M30 0V96" stroke="#e2b04a" stroke-width="2"/><path d="M30 84l16 18H14z" fill="#e2b04a"/><path d="M14 102h32l5 22-9 24H18l-9-24z" fill="#ffcf6b" stroke="#e2b04a" stroke-width="3"/><path d="M30 102v46M14 102l8 46M46 102l-8 46M9 124h42" stroke="#a86a1c" stroke-width="2"/><path d="M18 148h24l-6 9H24z" fill="#e2b04a"/><path d="M30 157v14" stroke="#e2b04a" stroke-width="2"/><circle cx="30" cy="175" r="5" fill="#d8431f"/></svg><svg class="lamp" viewBox="0 0 60 190" aria-hidden="true"><path d="M30 0V96" stroke="#e2b04a" stroke-width="2"/><path d="M30 84l16 18H14z" fill="#e2b04a"/><path d="M14 102h32l5 22-9 24H18l-9-24z" fill="#ffcf6b" stroke="#e2b04a" stroke-width="3"/><path d="M30 102v46M14 102l8 46M46 102l-8 46M9 124h42" stroke="#a86a1c" stroke-width="2"/><path d="M18 148h24l-6 9H24z" fill="#e2b04a"/><path d="M30 157v14" stroke="#e2b04a" stroke-width="2"/><circle cx="30" cy="175" r="5" fill="#d8431f"/></svg>
-    <div class="words"><h2 class="up">Sangeet</h2><svg class="lotus up" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24h72M148 24h72" stroke="#c4913a" stroke-width="2"/><circle cx="76" cy="24" r="3" fill="#c4913a"/><circle cx="144" cy="24" r="3" fill="#c4913a"/><g fill="#ec9ba4" stroke="#c4913a" stroke-width="1.5"><path d="M110 34C90 34 82 26 80 18C92 16 104 22 110 34zM110 34C130 34 138 26 140 18C128 16 116 22 110 34z"/><path d="M110 34C96 28 92 16 94 8C104 12 110 22 110 34zM110 34C124 28 128 16 126 8C116 12 110 22 110 34z"/><path d="M110 34C102 24 102 12 110 2C118 12 118 24 110 34z" fill="#f8c493"/></g></svg><p class="when up"><span>Sunday</span><b>24</b><span>7:00 PM</span></p><p class="up">January 2027</p></div>
-    <div class="stage up"><img class="music" src="art/music.svg" width="640" height="430" loading="lazy" alt="Musicians with dhol and shehnai"></div>
-  </section>
-
-  <section class="s baraat">
-    <div class="frame"><img src="art/arch.webp" width="1080" height="700" loading="lazy" alt=""></div>
-    <div class="words"><h2 class="up">Baraat Swaagat</h2><svg class="lotus up" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24h72M148 24h72" stroke="#c4913a" stroke-width="2"/><circle cx="76" cy="24" r="3" fill="#c4913a"/><circle cx="144" cy="24" r="3" fill="#c4913a"/><g fill="#ec9ba4" stroke="#c4913a" stroke-width="1.5"><path d="M110 34C90 34 82 26 80 18C92 16 104 22 110 34zM110 34C130 34 138 26 140 18C128 16 116 22 110 34z"/><path d="M110 34C96 28 92 16 94 8C104 12 110 22 110 34zM110 34C124 28 128 16 126 8C116 12 110 22 110 34z"/><path d="M110 34C102 24 102 12 110 2C118 12 118 24 110 34z" fill="#f8c493"/></g></svg><p class="when up"><span>Monday</span><b>25</b><span>7:30 PM</span></p><p class="up">January 2027</p></div>
-    <div class="ride"><img class="fort" src="art/fort.svg" width="1080" height="580" loading="lazy" alt=""><div class="ground"></div><img class="horse left" src="art/baraat.svg" width="966" height="690" loading="lazy" alt="The groom on his horse, with musicians leading the baraat"></div>
-  </section>
-
-  <section class="s feast">
-    <div class="words"><h2 class="up">Pratibhoj</h2><svg class="lotus up" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24h72M148 24h72" stroke="#c4913a" stroke-width="2"/><circle cx="76" cy="24" r="3" fill="#c4913a"/><circle cx="144" cy="24" r="3" fill="#c4913a"/><g fill="#ec9ba4" stroke="#c4913a" stroke-width="1.5"><path d="M110 34C90 34 82 26 80 18C92 16 104 22 110 34zM110 34C130 34 138 26 140 18C128 16 116 22 110 34z"/><path d="M110 34C96 28 92 16 94 8C104 12 110 22 110 34zM110 34C124 28 128 16 126 8C116 12 110 22 110 34z"/><path d="M110 34C102 24 102 12 110 2C118 12 118 24 110 34z" fill="#f8c493"/></g></svg><p class="when up"><span>Monday</span><b>25</b><span>January</span></p><p class="up">2027</p>
-      <p class="where up"><b>Kurja Resort</b>Balsamand, Mandor Road, Jodhpur</p>
-      <a class="maps up" href="https://www.google.com/maps/search/?api=1&amp;query=Kurja%20Resort%20Jodhpur%2C%20Balsamand%2C%20Mandore%2C%20Jodhpur&amp;query_place_id=ChIJP9Qi6-6TQTkRTpRV7wgRNYE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.6 7-11.8a7 7 0 1 0-14 0c0 5.2 7 11.8 7 11.8z"/><circle cx="12" cy="9.6" r="2.5"/></svg>Open in Google Maps</a>
-    </div>
-    <div class="scene up"><img src="art/fort.svg" width="1080" height="580" loading="lazy" alt="Mehrangarh Fort above the blue city of Jodhpur"></div>
-  </section>
-  <footer class="s end"><p class="big up">Padharo Mhare Des</p><p class="up" style="margin-top:3%">Your presence will be our honour</p></footer>
+  <footer class="s end"><div class="bye"><p class="big up">Padharo Mhare Des</p><p class="up">Your presence will be our honour</p></div><img class="mehrangarh" src="art/fort.webp" loading="lazy" alt="Mehrangarh Fort, Jodhpur"><p class="credit">Fort photo: <a href="https://commons.wikimedia.org/wiki/File:Fort_w_Jodhpurze.jpg" target="_blank" rel="noopener">Dlinemedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, colours adjusted</p></footer>
   </div>
 </main>
 
@@ -130,18 +128,119 @@
   });
 
   /* ---------- Gate ---------- */
+  const doors = $('.doors');
+  let opened = false;
+  function open() {
+    if (opened) return;
+    opened = true;
+    document.body.dataset.state = 'open';
+    for (const img of document.images) img.loading = 'eager';
+    if (scrollY < 30) hint.classList.add('show');
+    lay();
+  }
   $('.gate').addEventListener('click', () => {
     if (document.body.dataset.state !== 'closed') return;
     document.body.dataset.state = 'opening';
     setMusic(true);            // must run inside the tap, or phones block the sound
     sound.hidden = false;
-    setTimeout(() => {
-      document.body.dataset.state = 'open';
-      for (const img of document.images) img.loading = 'eager';
-      if (scrollY < 30) hint.classList.add('show');
-    }, calm ? 0 : 1900);
+    if (calm) return open();
+    doors.addEventListener('playing', () => doors.classList.add('on'), { once: true });
+    doors.addEventListener('timeupdate', () => { if (doors.currentTime > 1.9) open(); });
+    doors.play().catch(open);
+    setTimeout(() => { if (!doors.currentTime) open(); }, 2000);   // never leave a guest waiting
+    setTimeout(open, 5000);
   });
   addEventListener('scroll', () => { if (scrollY > 30) hint.classList.remove('show'); }, { passive: true });
+
+  /* ---------- The heart that runs down a gold thread, from date to date ---------- */
+  const rest = $('.rest'), heart = $('.heart'), drawn = $('.drawn'), faint = $('.faint');
+  const NS = 'http://www.w3.org/2000/svg';
+  let stops = [], table = [], tall = 0, now = -1, moving = false;
+  function lay() {
+    const box = rest.getBoundingClientRect(), W = box.width;
+    if (!W) return;
+    tall = box.height;
+    const mid = (el) => {          // where it rests, not where its arrival animation has it now
+      let x = el.offsetWidth / 2, y = el.offsetHeight / 2;
+      for (; el && el !== rest; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+      return [x, y];
+    };
+    const kin = document.querySelectorAll('.kin')[1], sx = W / 2, sy = mid(kin)[1] + kin.offsetHeight / 2;
+    stops = [...document.querySelectorAll('.stop')].map((el) => ({ el, y: mid(el)[1], x: mid(el)[0] }));
+    stops.push({ el: box2, y: mid(box2)[1] - box2.offsetHeight * .56, x: W / 2 });
+    let d = `M${sx} ${sy + W * .08}`, y0 = sy + W * .08, x0 = sx, side = 1;
+    for (const s of stops) {       // leave a date at one side, arrive at the next from above
+      const h = s.y - y0, out = side > 0 ? W * .95 : W * .05;
+      d += `C${x0} ${y0 + h * .12} ${out} ${y0 + h * .12} ${out} ${y0 + h * .36}S${W - out} ${y0 + h * .5} ${W - out} ${y0 + h * .7}S${s.x} ${s.y - h * .1} ${s.x} ${s.y}`;
+      [x0, y0] = [s.x, s.y]; side = -side;
+    }
+    const line = (cls) => `<svg xmlns="${NS}" width="${W}" height="${tall}" viewBox="0 0 ${W} ${tall}"><path class="${cls}" d="${d}"/></svg>`;
+    faint.innerHTML = line('f');
+    drawn.firstElementChild.innerHTML = line('g');
+    const path = drawn.querySelector('path'), len = path.getTotalLength(), n = Math.ceil(len / 6);
+    table = [];
+    for (let i = 0; i <= n; i++) { const p = path.getPointAtLength(len * i / n); table.push([p.y, p.x]); }
+    heart.near = W * .12;
+    now = -1;
+    rest.classList.add('laid');
+    wake();
+  }
+  const box2 = $('.scratch');
+  // The heart waits a little at every date instead of running past it.
+  function goal() {
+    let y = innerHeight * .56 - rest.getBoundingClientRect().top;
+    const hold = innerHeight * .13;
+    for (const s of stops) if (Math.abs(y - s.y) < hold * 2) {
+      const t = (y - s.y) / hold;
+      return s.y + (Math.abs(t) < 1 ? 0 : (t - Math.sign(t)) * 2 * hold);
+    }
+    return y;
+  }
+  function place(y) {
+    let a = 0, b = table.length - 1;
+    y = Math.max(table[0][0], Math.min(table[b][0], y));
+    while (b - a > 1) { const m = (a + b) >> 1; table[m][0] <= y ? a = m : b = m; }
+    const [y1, x1] = table[a], [y2, x2] = table[b], x = x1 + (x2 - x1) * (y2 > y1 ? (y - y1) / (y2 - y1) : 0);
+    heart.style.transform = `translate3d(${x}px,${y}px,0)`;
+    drawn.style.transform = `translate3d(0,${y - tall}px,0)`;
+    drawn.firstElementChild.style.transform = `translate3d(0,${tall - y}px,0)`;
+    let home = false;
+    for (const s of stops) {
+      if (y > s.y - 10) s.el.classList.add('lit');
+      if (Math.abs(y - s.y) < heart.near) home = true;
+    }
+    heart.classList.toggle('home', home);
+  }
+  function step() {
+    const g = goal(), far = g - now;
+    if (now < 0 || calm || Math.abs(far) > innerHeight * 2.5) now = g; else now += far * .11;
+    if (table.length) place(now);
+    if (Math.abs(g - now) > .4) requestAnimationFrame(step); else moving = false;
+  }
+  function wake() { if (!moving && table.length) { moving = true; requestAnimationFrame(step); } }
+  addEventListener('scroll', wake, { passive: true });
+  let wait = 0;
+  new ResizeObserver(() => { if (opened && Math.abs(rest.offsetHeight - tall) > 1) { clearTimeout(wait); wait = setTimeout(lay, 120); } }).observe(rest);
+
+  /* ---------- The elephants walk in ---------- */
+  const walk = $('.walk'), film = walk.querySelector('video');
+  if (calm) walk.classList.add('there');
+  else {
+    const still = () => walk.classList.add('there');
+    film.addEventListener('ended', still);
+    film.addEventListener('error', still);
+    new IntersectionObserver((seen, me) => {
+      if (!seen.some((e) => e.isIntersecting)) return;
+      me.disconnect();
+      film.play().catch(still);
+      setTimeout(() => { if (!film.currentTime) still(); }, 2500);
+    }, { threshold: .35 }).observe(walk);
+  }
+
+  // The dancers move for as long as they are in sight.
+  const dance = $('.stage video');
+  dance.addEventListener('playing', () => dance.classList.add('on'), { once: true });
+  if (!calm) new IntersectionObserver(([e]) => { e.isIntersecting ? dance.play().catch(() => {}) : dance.pause(); }, { rootMargin: '25% 0px' }).observe(dance);
 
   /* ---------- Parts that arrive when they are seen ---------- */
   // The box that is watched never moves itself, so nothing can flicker at the edge.
@@ -149,10 +248,7 @@
     for (const e of seen) if (e.isIntersecting) { e.target.classList.add('in'); once.unobserve(e.target); }
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.up').forEach((el) => once.observe(el));
-  document.querySelectorAll('.mayra .scene, .ride').forEach((el) => once.observe(el));
-  new IntersectionObserver((seen) => {
-    for (const e of seen) e.target.classList.toggle('in', e.isIntersecting);
-  }).observe($('.caravan'));
+  document.querySelectorAll('.mayra .scene, .ride, .end').forEach((el) => once.observe(el));
 
   /* ---------- Scratch card ---------- */
   const box = $('.scratch'), foil = box.querySelector('canvas'), ctx = foil.getContext('2d'), days = $('.days');
