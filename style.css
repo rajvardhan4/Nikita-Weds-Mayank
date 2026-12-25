@@ -215,12 +215,12 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 .end { background: #f6d9b8; color: var(--ink); }
 .end .bye { position: relative; z-index: 2; padding: 12% 6% 0; }
 .end .big { font-size: calc(var(--w) * .102); white-space: nowrap; color: var(--red); }
-.jodhpur { position: relative; height: calc(var(--w) * 1.16); margin-top: -8%; background: linear-gradient(#f6d9b8, #fbc58a 26%, #f59a6a 46%, #eda35f 66%); overflow: hidden; }
+.jodhpur { position: relative; height: calc(var(--w) * 1.16); margin-top: -8%; background: linear-gradient(#f6d9b8, #fcd9a8 26%, #f9bf92 48%, #f0b679 66%); overflow: hidden; }
 .end .bye { padding-bottom: 10%; }
 .jodhpur .sun { position: absolute; left: 34%; top: 8%; width: 44%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#fff6cf 40%, #ffd873); box-shadow: 0 0 calc(var(--w) * .14) #ffe9a8; }
 .jodhpur .birds { position: absolute; left: 6%; top: 9%; width: 42%; animation: drift 14s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translate(90%, -20%); } }
-.jodhpur .mehrangarh { position: absolute; left: -4%; top: 20%; width: 108%; max-width: none; }
+.jodhpur .mehrangarh { position: absolute; left: -7%; top: 19%; width: 114%; max-width: none; }
 .jodhpur .sand { position: absolute; inset: 64% -12% -20%; border-radius: 50% 50% 0 0 / 22% 30% 0 0; background: linear-gradient(#f0b870, #c9783c); }
 .camels { position: absolute; left: 0; bottom: 4%; width: 100%; height: 36%; }
 .camels img { position: absolute; bottom: 0; width: 34%; animation: cross 34s linear infinite; }
