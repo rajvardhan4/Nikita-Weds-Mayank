@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Countdown</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Pinyon+Script&family=Cinzel:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box} body{width:1080px;height:1920px;overflow:hidden;background:#3d0a18}
+svg{display:block}
+</style></head><body><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// card.html?days=31
+const days = +new URLSearchParams(location.search).get('days');
+const L = 58, R = 1022, SPRING = 560, FLOOR = 1500, APEX = 74, C = 540;
+// a cusped Rajasthani arch: scallops along a pointed curve, ending in a small ogee
+function arch(grow) {
+  const wall = C - L + grow, w = wall - 40, h = SPRING - APEX - 26 + grow, n = 5, pts = [];
+  for (let i = 0; i <= n; i++) { const a = (i / n) * 1.42; pts.push([C - w * Math.cos(a) ** .92, SPRING - h * Math.sin(a) ** .96]); }
+  const mir = ([x, y]) => [2 * C - x, y]; let d = `M${C - wall} ${FLOOR + Math.min(grow, 0)}V${SPRING + 46}C${C - wall} ${SPRING + 22} ${C - w - 6} ${SPRING + 26} ${pts[0]}`;
+  for (let i = 1; i <= n; i++) { const c = Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]); d += `A${c * .56} ${c * .56} 0 0 1 ${pts[i]}`; }
+  const top = APEX - grow * 1.25, e = pts[n], m = mir(e);
+  d += `C${e[0] + 22} ${e[1] - 14} ${C - 8} ${top + 26} ${C} ${top}C${C + 8} ${top + 26} ${m[0] - 22} ${m[1] - 14} ${m}`;
+  for (let i = n; i >= 1; i--) { const c = Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]); d += `A${c * .56} ${c * .56} 0 0 1 ${mir(pts[i-1])}`; }
+  return d + `C${C + w + 6} ${SPRING + 26} ${C + wall} ${SPRING + 22} ${C + wall} ${SPRING + 46}V${FLOOR + Math.min(grow, 0)}Z`;
+}
+const lotus = (x, y, s, r = 0, o = 1) => { let p = ''; for (const a of [-78, -52, -26, 0, 26, 52, 78]) p += `<path transform="rotate(${a})" d="M0 0C-15 -20 -13 -48 0 -66C13 -48 15 -20 0 0Z"/><path transform="rotate(${a})" d="M0 -10V-44" stroke-width="1"/>`; return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" opacity="${o}">${p}<path d="M-30 8Q0 22 30 8M-18 18Q0 28 18 18"/></g>`; };
+// a brass lantern on a chain, hung from a point of the arch
+const lantern = (x, y, to, s) => `<g><path d="M${x} ${y}V${to}" stroke="#e9c274" stroke-width="1.6" stroke-dasharray="5 3.5" fill="none"/><g transform="translate(${x} ${to}) scale(${s})">
+ <circle cy="44" r="62" fill="url(#halo)"/><circle cy="-3" r="4.5" fill="none" stroke="#f0cf88" stroke-width="2"/>
+ <path d="M0 2C5 8 20 12 22 24H-22C-20 12 -5 8 0 2Z" fill="url(#brass)" stroke="#f6dc9a" stroke-width="1"/>
+ <path d="M-19 24H19L23 62H-23Z" fill="#ffd982"/><path d="M0 57C-9 49 -6 40 0 29C6 40 9 49 0 57Z" fill="#fff8dc"/>
+ <g fill="none" stroke="#9a5f1c" stroke-width="1.6"><path d="M-19 24L-23 62M19 24L23 62M-6.500 24L-8 62M6.500 24L8 62M-20 37H20M-22 50H22"/></g>
+ <path d="M-26 62H26L20 71H-20Z" fill="url(#brass)" stroke="#f6dc9a" stroke-width="1"/><path d="M0 71V80" stroke="#e9c274" stroke-width="2"/><path d="M0 79C-6 86 -4 92 0 97C4 92 6 86 0 79Z" fill="url(#brass)"/></g></g>`;
+const hang = [[114.5, 424, 545, .92], [163, 306, 668, 1.12]].map(([x, y, to, s]) => lantern(x, y, to, s) + lantern(2 * C - x, y, to, s)).join('');
+const diya = (a, rad, cx, cy) => { const x = cx + rad * Math.sin(a), y = cy - rad * Math.cos(a); return `<g transform="translate(${x} ${y}) scale(.8)"><circle r="21" fill="url(#halo)"/><path d="M-10 4Q0 7 10 4Q8 14 0 14Q-8 14 -10 4Z" fill="url(#brass)"/><path d="M0 4C-6 -1 -4 -8 0 -16C4 -8 6 -1 0 4Z" fill="#ffd76e"/><path d="M0 3C-2.6 0 -2 -4 0 -8C2 -4 2.6 0 0 3Z" fill="#fffbe6"/></g>`; };
+const MX = 540, MY = 648, MR = 152;
+const ring = Array.from({ length: days }, (_, i) => diya(i / days * 2 * Math.PI, MR + 34, MX, MY)).join('');
+const rule = (y, w) => `<g stroke="#e3b862" fill="none" stroke-width="1.8"><path d="M${C - w} ${y}H${C - 34}M${C + 34} ${y}H${C + w}"/><path d="M${C - 24} ${y}L${C} ${y - 9}L${C + 24} ${y}L${C} ${y + 9}Z"/><circle cx="${C}" cy="${y}" r="2.6" fill="#f1d591"/><circle cx="${C - w - 6}" cy="${y}" r="3"/><circle cx="${C + w + 6}" cy="${y}" r="3"/></g>`;
+document.getElementById('s').innerHTML = `
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a8"/><stop offset=".35" stop-color="#cf9b45"/><stop offset=".6" stop-color="#fbeab8"/><stop offset="1" stop-color="#b57f2f"/></linearGradient>
+ <linearGradient id="goldtext" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf0c4"/><stop offset=".55" stop-color="#ecc877"/><stop offset="1" stop-color="#d09c48"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cc78"/><stop offset="1" stop-color="#a8661f"/></linearGradient>
+ <radialGradient id="halo"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".75"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="glow"><stop offset=".42" stop-color="#ffe3a0" stop-opacity=".62"/><stop offset=".62" stop-color="#ffd58a" stop-opacity=".22"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="wine" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#6d1329"/><stop offset=".6" stop-color="#4d0c1d"/><stop offset="1" stop-color="#2d0611"/></radialGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14070f" stop-opacity="0"/><stop offset="1" stop-color="#14070f" stop-opacity=".55"/></linearGradient>
+ <pattern id="buti" width="72" height="72" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e9bf6c" stroke-width="1.1" opacity=".2"><path d="M18 30C8 22 12 10 18 6C24 10 28 22 18 30ZM18 30C10 32 6 27 5 22M18 30C26 32 30 27 31 22M18 30V38"/><path d="M54 66C44 58 48 46 54 42C60 46 64 58 54 66ZM54 66C46 68 42 63 41 58M54 66C62 68 66 63 67 58M54 66V74"/></g></pattern>
+ <clipPath id="in"><path d="${arch(0)}"/></clipPath><clipPath id="moonclip"><circle cx="${MX}" cy="${MY}" r="${MR}"/></clipPath>
+ <mask id="logo"><image href="parts/logo.png" x="${C - 84}" y="104" width="168" height="156"/></mask>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#12030a" flood-opacity=".6"/></filter>
+ <filter id="lift" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#12030a" flood-opacity=".55"/></filter>
+</defs>
+<rect width="1080" height="1920" fill="url(#wine)"/><rect width="1080" height="1920" fill="url(#buti)"/>
+<g fill="none" stroke="url(#gold)"><rect x="20" y="20" width="1040" height="1880" stroke-width="3"/><rect x="29" y="29" width="1022" height="1862" stroke-width="1"/></g>
+<g fill="none" stroke="#e6bb68" stroke-width="1.7">${lotus(136, 158, 1.05, -45)}${lotus(944, 158, 1.05, 45)}</g>
+<path d="${arch(15)}" fill="#3a0815" stroke="url(#gold)" stroke-width="3" filter="url(#soft)"/>
+<g clip-path="url(#in)">
+ <image href="parts/scene.jpg" x="52" y="46" width="976" height="1459" preserveAspectRatio="xMidYMax slice"/>
+ <circle cx="${MX}" cy="${MY}" r="372" fill="url(#glow)"/>
+ <image href="parts/moon.jpg" x="${MX - MR - 8}" y="${MY - MR - 8}" width="${2 * MR + 16}" height="${2 * MR + 16}" clip-path="url(#moonclip)"/>
+ <circle cx="${MX}" cy="${MY}" r="${MR + 6}" fill="none" stroke="url(#gold)" stroke-width="2.4"/><circle cx="${MX}" cy="${MY}" r="${MR + 12}" fill="none" stroke="#f3d48e" stroke-width=".9" opacity=".8"/>
+ ${ring}
+ ${hang}
+ <rect x="40" y="1330" width="1000" height="170" fill="url(#floor)"/>
+</g>
+<path d="${arch(0)}" fill="none" stroke="url(#gold)" stroke-width="5"/><path d="${arch(-9)}" fill="none" stroke="#f0cf88" stroke-width="1.2" opacity=".85"/>
+<g fill="#6b1024" text-anchor="middle"><text x="${MX}" y="${MY + 44}" font-family="Rozha One" font-size="204" letter-spacing="-4">${days}</text><text x="${MX + 2}" y="${MY + 92}" font-family="Cinzel" font-weight="700" font-size="30" letter-spacing="2.5">${days === 1 ? 'Day' : 'Days'} To Go</text></g>
+<rect x="${C - 88}" y="100" width="176" height="164" fill="url(#goldtext)" mask="url(#logo)"/>
+<g filter="url(#lift)"><image href="parts/flowers.png" x="0" y="0" width="278" height="386" transform="translate(1100 1950) rotate(180)"/><image href="parts/flowers.png" x="0" y="0" width="278" height="386" transform="translate(-20 1950) scale(1 -1)"/></g>
+<g text-anchor="middle" fill="url(#goldtext)">
+ <text id="names" x="${C}" y="392" font-family="Pinyon Script" font-size="103" stroke="#f6dc9a" stroke-width=".9" filter="url(#lift)">Nikita <tspan font-size="66">weds</tspan> Mayank</text>
+ <text x="${C}" y="1614" font-family="Cinzel" font-weight="600" font-size="58" letter-spacing="3">25 January 2027</text>
+ <text x="${C}" y="1744" font-family="Cinzel" font-weight="600" font-size="44" letter-spacing="2">Kurja Resort</text>
+ <text x="${C}" y="1794" font-family="Cinzel" font-weight="500" font-size="26" letter-spacing="1.5">Balsamand, Mandor Road, Jodhpur</text>
+</g>${rule(1664, 230)}`;
+</script></body></html>
