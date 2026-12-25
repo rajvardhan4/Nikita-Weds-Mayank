@@ -24,7 +24,11 @@ html, body {
   inset: -8%;
   width: 116%;
   height: 116%;
-  filter: blur(28px);
+  filter: blur(max(18px, 3vw));
+}
+
+@media (min-aspect-ratio: 1006/2000) and (max-aspect-ratio: 9/16) {
+  .backdrop { display: none; }
 }
 
 .stage {
@@ -41,6 +45,8 @@ html, body {
   width: 100%;
   height: 100%;
 }
+
+.film { visibility: hidden; }   /* until its first picture is drawn */
 
 /* The page scrolls inside this box, so the phone's address bar stays put
    and the picture never jumps. */
@@ -144,6 +150,38 @@ button {
 .hint.show { opacity: 1; }
 .hint svg { animation: nudge 1.5s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(4px); } }
+
+/* ---- Google Maps button, on the venue page ---- */
+.maps {
+  position: fixed;
+  left: 50%;
+  top: calc(50% + var(--film-h) * .315);
+  transform: translate(-50%, 8px);
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 46px;
+  padding: 0 1.3em 0 1.1em;
+  white-space: nowrap;
+  font: 500 clamp(13px, calc(var(--film-h) * .019), 18px)/1 Cinzel, Georgia, serif;
+  letter-spacing: .04em;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--ivory);
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  box-shadow: 0 6px 24px rgb(43 18 48 / .16);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s, transform .35s, visibility 0s .35s;
+}
+.maps.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity .35s, transform .35s;
+}
+.maps:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* ---- Music button ---- */
 .sound {

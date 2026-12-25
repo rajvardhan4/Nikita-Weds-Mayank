@@ -2,7 +2,7 @@
 
 Wedding invitation website. Tap the gate to open it, then scroll: the invitation video moves with the scroll and its song plays along.
 
-Plain HTML, CSS and JavaScript, with no build step. On Vercel, import this repository and press Deploy; no settings are needed.
+Plain HTML, CSS and JavaScript, with no build step. To try it on a computer, double-click `index.html`. On Vercel, import this repository and press Deploy; no settings are needed.
 
 ## Changing the video
 
