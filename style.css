@@ -64,7 +64,7 @@ body:not([data-state="closed"]) .doors img:last-child { transform: rotateY(-82de
 }
 .title .ganesh { position: absolute; left: 50%; bottom: 100%; width: 12.5%; margin: 0 0 1.5% -6.25%; }
 .title p { font-size: calc(var(--w) * .045); }
-.title h1 { font-family: Names, Title, serif; font-size: calc(var(--w) * .2); line-height: 1; color: var(--red); margin-top: 2%; }
+.title h1 { font-family: Names, Title, serif; font-size: calc(var(--w) * .172); line-height: 1; color: var(--red); margin-top: 2%; }
 .title h1 small { display: block; font-size: .42em; line-height: 1.35; color: #94601a; }
 [data-state="closed"] .title { opacity: 0; transform: scale(.94); }
 
