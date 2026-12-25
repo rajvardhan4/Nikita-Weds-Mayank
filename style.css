@@ -35,7 +35,7 @@ img { display: block; height: auto; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 
 h1, h2, .big { font: 400 1em/1.08 Title, "Noto Serif", serif; }
-h2 { font-size: calc(var(--w) * .148); color: var(--brown); }
+h2 { font-size: calc(var(--w) * .13); color: var(--brown); }
 :is(.haldi, .mayra, .sangeet, .baraat, .feast) h2 { font-family: Names, Title, serif; }
 
 /* ---- Painted frame: the arch on top, its two posts down the sides ---- */
@@ -66,7 +66,7 @@ body:not([data-state="closed"]) .doors img:last-child { transform: rotateY(-82de
 }
 .title .ganesh { position: absolute; left: 50%; bottom: 100%; width: 12.5%; margin: 0 0 1.5% -6.25%; }
 .title p { color: var(--brown); font-size: calc(var(--w) * .045); }
-.title h1 { font-family: Names, Title, serif; font-size: calc(var(--w) * .172); line-height: 1; color: #8a4b0c; margin-top: 2%; }
+.title h1 { font-family: Names, Title, serif; font-size: calc(var(--w) * .154); line-height: 1; color: #8a4b0c; margin-top: 2%; }
 .title h1 small { display: block; font-size: .42em; line-height: 1.35; }
 [data-state="closed"] .title { opacity: 0; transform: scale(.94); }
 
@@ -193,7 +193,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 
 /* baraat */
 .baraat { background: linear-gradient(#fbf0d9 40%, #f5d79a); }
-.baraat .words { padding-top: 43%; } .baraat h2 { font-size: calc(var(--w) * .13); }
+.baraat .words { padding-top: 43%; } .baraat h2 { font-size: calc(var(--w) * .116); padding: 0 18%; }
 .baraat .frame::before, .baraat .frame::after { bottom: 0; }
 .ride { position: relative; z-index: 2; height: calc(var(--w) * 1.06); }
 .ride .fort { position: absolute; left: 0; bottom: 8%; width: 100%; opacity: .5; -webkit-mask: linear-gradient(#0000, #000 40%); mask: linear-gradient(#0000, #000 40%); }
