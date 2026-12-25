@@ -11,7 +11,7 @@ No build step: Vercel serves the files as they are.
 
 ## Pictures from elsewhere
 
-- The dancers, elephant, groom, musicians and camels are drawn by `tools/royal/lady.py` and `royal.py`.
+- The dancers, elephant, groom, musicians and camels are drawn by `lady.py`, `royal.py`, `doli.py` and `camel.py` in `tools/royal/`.
 - `art/fort.webp`: Mehrangarh Fort by Dlinemedia, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fort_w_Jodhpurze.jpg), CC BY-SA 4.0, cropped and turned into an illustration (`tools/royal/toon.py`). This file is under the same licence.
 
 Fonts: Berkshire Swash (titles), Amita (चावड़ा), Laila (text and digits), all under the SIL Open Font License.

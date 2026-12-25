@@ -142,7 +142,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 .ring-dance > div { position: absolute; left: calc(50% - var(--size) / 2); bottom: 2%; width: var(--size); animation: round-x calc(var(--t) / 2) cubic-bezier(.364,0,.636,1) infinite alternate, round-z calc(var(--t) / 2) cubic-bezier(.364,0,.636,1) infinite alternate; animation-delay: calc(var(--t) * var(--k) / var(--n) * -1), calc(var(--t) * (var(--k) / var(--n) + .25) * -1); will-change: transform; }
 .ring-dance > div > div { transform-origin: 50% 100%; animation: round-y calc(var(--t) / 2) cubic-bezier(.364,0,.636,1) calc(var(--t) * (var(--k) / var(--n) + .25) * -1) infinite alternate; will-change: transform; }
 .ring-dance img { width: 100%; transform-origin: 50% 92%; animation: whirl 1.15s ease-in-out calc(var(--k) * -.37s) infinite alternate; }
-.ring-dance:not(.seen) *, .camels:not(.seen) * { animation-play-state: paused !important; }
+.ring-dance:not(.seen) *, .julus:not(.seen) * { animation-play-state: paused !important; }
 @keyframes round-x { from { transform: translateX(calc(var(--wide) * -1)); } to { transform: translateX(var(--wide)); } }
 @keyframes round-z { from { z-index: 1; } to { z-index: 40; } }
 @keyframes round-y { from { transform: translateY(var(--back)) scale(.6); } to { transform: none; } }
@@ -222,12 +222,21 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 @keyframes drift { to { transform: translate(90%, -20%); } }
 .jodhpur .mehrangarh { position: absolute; left: -4%; top: 21%; width: 107%; max-width: none; }
 .jodhpur .sand { position: absolute; inset: 76% -12% -20%; border-radius: 50% 50% 0 0 / 22% 30% 0 0; background: linear-gradient(#f0b870, #c9783c); }
-.camels { position: absolute; left: 0; bottom: 2%; width: 100%; height: 36%; }
-/* One endless caravan: five camels in a row move on by exactly one camel, then start again unseen. */
-.camels > div { position: absolute; left: -29%; bottom: 0; width: 145%; display: flex; animation: cross 7s linear infinite; will-change: transform; }
-.camels img { flex: none; width: 20%; padding: 0 .4%; transform-origin: 50% 100%; animation: sway .9s ease-in-out infinite alternate; }
-@keyframes cross { to { transform: translateX(20%); } }
-@keyframes sway { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg) translateY(-1%); } }
+/* The wedding procession: the groom in front, the doli behind him, then the guests. Two equal rows
+   move on by one row and start again unseen, so it never ends and never leaves a gap. */
+.julus { position: absolute; left: 0; bottom: 2.5%; width: 100%; height: 40%; }
+.julus > div { position: absolute; left: 0; bottom: 0; display: flex; animation: cross 34s linear -9.6s infinite; will-change: transform; }
+.julus .row { flex: none; display: flex; align-items: flex-end; }
+.julus img { flex: none; transform-origin: 50% 100%; animation: sway .8s ease-in-out infinite alternate; }
+.julus img:nth-child(even) { animation-delay: -.4s; }
+.julus .camel { width: calc(var(--w) * .29); }
+.julus .ele { width: calc(var(--w) * .37); margin: 0 calc(var(--w) * -.01) calc(var(--w) * -.012) 0; }
+.julus .lady { width: calc(var(--w) * .2); margin-right: calc(var(--w) * -.015); }
+.julus .man { width: calc(var(--w) * .19); margin: 0 calc(var(--w) * -.03); }
+.julus .doli { width: calc(var(--w) * .62); margin-left: calc(var(--w) * .02); }
+.julus .groom { width: calc(var(--w) * .4); margin: 0 calc(var(--w) * .01) 0 calc(var(--w) * -.005); }
+@keyframes cross { from { transform: translateX(-50%); } to { transform: none; } }
+@keyframes sway { from { transform: rotate(-.7deg); } to { transform: rotate(.7deg) translateY(-1%); } }
 
 /* ---- Things that arrive as you scroll ---- */
 .js .up { opacity: 0; transform: translateY(34px); transition: opacity .4s, transform .5s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * .06s); }
