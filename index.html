@@ -155,7 +155,7 @@
   /* ---------- The heart that runs down a gold thread, from date to date ---------- */
   const rest = $('.rest'), heart = $('.heart'), drawn = $('.drawn'), faint = $('.faint');
   const NS = 'http://www.w3.org/2000/svg';
-  let stops = [], table = [], tall = 0, last = 0, now = -1, moving = false;
+  let stops = [], table = [], tall = 0, now = -1, moving = false;
   function lay() {
     const box = rest.getBoundingClientRect(), W = box.width;
     if (!W) return;
@@ -166,9 +166,8 @@
       return [x, y];
     };
     const kin = document.querySelectorAll('.kin')[1], sx = W / 2, sy = mid(kin)[1] + kin.offsetHeight / 2;
-    stops = [...document.querySelectorAll('.stop, .coin')].map((el) => ({ el, y: mid(el)[1], x: mid(el)[0] }));
-    last = Math.max(...stops.filter((s) => s.el.matches('.stop')).map((s) => s.y));   // the heart stays there: the 25ths have a plain gold ring
-    stops.push({ el: box2, y: mid(box2)[1] - box2.offsetHeight * .56, x: W / 2 });
+    stops = [...document.querySelectorAll('.stop, .coin')].map((el) => ({ el, y: mid(el)[1], x: mid(el)[0], hold: el.matches('.stop'), hide: W * (el.matches('.stop') ? .12 : .1) }));
+    stops.push({ el: box2, y: mid(box2)[1] - box2.offsetHeight * .45, x: W / 2, hold: true, hide: 0 });
     let d = `M${sx} ${sy + W * .08}`, y0 = sy + W * .08, x0 = sx, side = 1;
     for (const s of stops) {       // leave a date at one side, arrive at the next from above
       const h = s.y - y0, out = side > 0 ? W * .95 : W * .05;
@@ -181,17 +180,16 @@
     const path = drawn.querySelector('path'), len = path.getTotalLength(), n = Math.ceil(len / 6);
     table = [];
     for (let i = 0; i <= n; i++) { const p = path.getPointAtLength(len * i / n); table.push([p.y, p.x]); }
-    heart.near = W * .12;
     now = -1;
     rest.classList.add('laid');
     wake();
   }
   const box2 = $('.scratch');
-  // The heart waits a little at every date instead of running past it.
+  // The heart waits at every 24th, slips behind the 25ths without a stop, and ends on the scratch card.
   function goal() {
     let y = innerHeight * .56 - rest.getBoundingClientRect().top;
     const hold = innerHeight * .13;
-    for (const s of stops) if (Math.abs(y - s.y) < hold * 2) {
+    for (const s of stops) if (s.hold && Math.abs(y - s.y) < hold * 2) {
       const t = (y - s.y) / hold;
       return s.y + (Math.abs(t) < 1 ? 0 : (t - Math.sign(t)) * 2 * hold);
     }
@@ -205,10 +203,10 @@
     heart.style.transform = `translate3d(${x}px,${y}px,0)`;
     drawn.style.transform = `translate3d(0,${y - tall}px,0)`;
     drawn.firstElementChild.style.transform = `translate3d(0,${tall - y}px,0)`;
-    let home = y > last;
+    let home = false;
     for (const s of stops) {
       if (y > s.y - 10) s.el.classList.add('lit');
-      if (Math.abs(y - s.y) < heart.near) home = true;
+      if (Math.abs(y - s.y) < s.hide) home = true;
     }
     heart.classList.toggle('home', home);
   }
