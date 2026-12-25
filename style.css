@@ -27,7 +27,7 @@ body {
   color: var(--ink);
 }
 [data-state="closed"], [data-state="opening"] { height: var(--screen); overflow: hidden; }
-[data-state="closed"] .rest { display: none; }
+[data-state="closed"] .rest { visibility: hidden; }
 main { width: var(--w); margin: 0 auto; overflow: hidden; }
 img { display: block; height: auto; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
@@ -48,24 +48,24 @@ h2 { font-size: calc(var(--w) * .18); color: var(--red); }
 .welcome { --h: max(var(--screen), var(--w) * 16 / 9); position: relative; height: var(--h); overflow: hidden; background: #f3e3cf; }
 .welcome > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* On the tap the closed picture fades, and the same two doors turn on their hinges. */
-.closed { transition: opacity .45s; }
+.closed { transition: opacity .25s; }
 body:not([data-state="closed"]) .closed { opacity: 0; }
 .doors { position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 9 / 16; translate: -50% 0; perspective: calc(var(--h) * 1.1); perspective-origin: 50% 42%; transition: opacity .6s; }
-.doors img { position: absolute; top: 11.5625%; height: 88.4375%; will-change: transform; transition: transform 1.9s cubic-bezier(.5, .05, .3, 1) .12s; }
+.doors img { position: absolute; top: 11.5625%; height: 88.4375%; will-change: transform; transition: transform .85s cubic-bezier(.3, .1, .3, 1); }
 .doors img:first-child { left: 15.37%; width: 34.815%; transform-origin: 0 50%; }
 .doors img:last-child { left: 50.185%; width: 34.907%; transform-origin: 100% 50%; }
 body:not([data-state="closed"]) .doors img:first-child { transform: rotateY(82deg); }
 body:not([data-state="closed"]) .doors img:last-child { transform: rotateY(-82deg); }
-[data-state="open"] .doors { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
+[data-state="open"] .doors { opacity: 0; visibility: hidden; transition: opacity .35s .15s, visibility 0s .5s; }
 .title {
   position: absolute; z-index: 2; inset: calc(var(--h) * .235) 0 auto; text-align: center; color: var(--ink);
-  text-shadow: 0 0 12px #fff6e8, 0 0 4px #fff6e8; transition: opacity 1.1s .5s, transform 1.4s .4s cubic-bezier(.2,.7,.2,1);
+  text-shadow: 0 0 12px #fff6e8, 0 0 4px #fff6e8; transition: opacity .4s .1s, transform .6s .1s cubic-bezier(.2,.7,.2,1);
 }
 .title .ganesh { position: absolute; left: 50%; bottom: 100%; width: 12.5%; margin: 0 0 1.5% -6.25%; }
 .title p { font-size: calc(var(--w) * .045); }
 .title h1 { font-size: calc(var(--w) * .2); line-height: 1; color: var(--red); margin-top: 2%; }
 .title h1 small { display: block; font-size: .42em; line-height: 1.35; color: #94601a; }
-body:not([data-state="open"]) .title { opacity: 0; transform: scale(.94); }
+[data-state="closed"] .title { opacity: 0; transform: scale(.94); }
 
 .gate { position: absolute; inset: 0; z-index: 2; width: 100%; touch-action: manipulation; transition: opacity .4s, visibility 0s .4s; }
 body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -109,8 +109,6 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 .when b { position: relative; flex: none; width: calc(var(--w) * .27); font: 400 calc(var(--w) * .115)/1 Title, serif; color: var(--red); }
 .coin { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#fff6e0, #f6dfae); box-shadow: 0 0 0 calc(var(--w) * .008) #c98f33, 0 0 0 calc(var(--w) * .013) #f8e3ae, 0 6px 14px #7a3a3a55; }
 .when .coin { width: calc(var(--w) * .235); margin-bottom: calc(var(--w) * .025); } .when .coin i { inset: 0; padding-top: .08em; }
-.coin canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; touch-action: none; cursor: grab; transition: opacity .7s; }
-.coin.done canvas { opacity: 0; pointer-events: none; }
 .when svg { display: block; width: 100%; overflow: visible; }
 .when .ring { fill: #fff8ea; stroke: #c98f33; stroke-width: 2.5; stroke-dasharray: 4 3; }
 .when .full { transform-origin: 50% 50%; }
@@ -135,8 +133,8 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 .walk { height: calc(var(--w) * .86); overflow: hidden; }
 .walk .garden { position: absolute; left: 0; bottom: 0; width: 100%; }
 .walk .elephant { position: absolute; left: 11%; bottom: 1.5%; width: 78%; transform-origin: 50% 100%; }
-.js .walk .elephant { transform: translateX(-120%); transition: transform 6s cubic-bezier(.3,.4,.4,1); }
-.js .walk.in .elephant { transform: none; animation: plod .75s ease-in-out 8 alternate; }
+.js .walk .elephant { transform: translateX(-120%); transition: transform 2.8s cubic-bezier(.3,.4,.4,1); }
+.js .walk.in .elephant { transform: none; animation: plod .5s ease-in-out 6 alternate; }
 @keyframes plod { from { rotate: -.7deg; } to { rotate: .7deg; translate: 0 -.8%; } }
 
 /* ghoomar: every dancer goes round an ellipse, small at the back and large in front */
@@ -202,8 +200,8 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 .ride .party { position: absolute; inset: 0; } .party img { position: absolute; bottom: 3%; }
 .party .groom { left: 13%; width: 69%; bottom: 4.5%; } .party .bearer { left: 0; width: 29%; } .party .umbrella { left: 5%; width: 41%; bottom: 21%; }
 .party .p1 { left: 74%; width: 27%; bottom: 5%; } .party .p2 { left: 57%; width: 27%; bottom: 1%; }
-.js .ride .party { transform: translateX(-108%); transition: transform 5.5s cubic-bezier(.25,.5,.3,1); opacity: 1; }
-.js .ride.in .party { transform: none; animation: trot .55s ease-in-out 9 alternate; }
+.js .ride .party { transform: translateX(-108%); transition: transform 2.8s cubic-bezier(.25,.5,.3,1); opacity: 1; }
+.js .ride.in .party { transform: none; animation: trot .45s ease-in-out 6 alternate; }
 @keyframes trot { to { translate: 0 -1.1%; } }
 
 /* pratibhoj */
@@ -228,12 +226,10 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 .camels img { position: absolute; bottom: 0; width: 34%; animation: cross 34s linear infinite; }
 .camels img + img { animation-delay: -17s; }
 @keyframes cross { from { transform: translateX(-110%); } to { transform: translateX(310%); } }
-.credit { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(5px + env(safe-area-inset-bottom)); font: 400 10px/1.4 Arial, sans-serif; color: #fffc; text-shadow: 0 1px 2px #000; }
-.credit a { color: inherit; }
 
 /* ---- Things that arrive as you scroll ---- */
-.js .up { opacity: 0; transform: translateY(34px); transition: opacity .8s, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * .14s); }
-.js .left { opacity: 0; transform: translateX(-55%); transition: opacity .6s, transform 2.2s cubic-bezier(.2,.7,.2,1); }
+.js .up { opacity: 0; transform: translateY(34px); transition: opacity .4s, transform .5s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * .06s); }
+.js .left { opacity: 0; transform: translateX(-55%); transition: opacity .4s, transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .js .in.up, .js .in .up, .js .in.left, .js .in .left { opacity: 1; transform: none; }
 
 /* ---- Hint, music ---- */
