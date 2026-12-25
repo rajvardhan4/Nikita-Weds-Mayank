@@ -104,6 +104,31 @@
     if (wantMusic) document.hidden ? song.pause() : play();
   });
 
+  /* ---------- Downloading ---------- */
+  // Now and then a connection goes silent halfway. After a few seconds without
+  // a single byte, ask again; "omit" makes the browser open a new connection.
+  async function get(url, again = false) {
+    for (let n = again ? 1 : 0; n < 4; n++) {
+      const stop = new AbortController();
+      let timer = 0;
+      const alive = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), 3000 + 2000 * n); };
+      try {
+        alive();
+        const res = await fetch(url, { signal: stop.signal, credentials: n % 2 ? 'omit' : 'same-origin' });
+        if (!res.ok) throw new Error(res.status);
+        const parts = [];
+        for (const body = res.body.getReader(); ;) {
+          const { done, value } = await body.read();
+          if (done) break;
+          parts.push(value);
+          alive();
+        }
+        return new Blob(parts, { type: res.headers.get('content-type') });
+      } catch {} finally { clearTimeout(timer); }
+    }
+    return null;
+  }
+
   /* ---------- Gate ---------- */
   // Fetch the whole video ahead of the tap. Phones ignore preload="auto" on
   // mobile data, and a file already here starts at once.
@@ -115,10 +140,8 @@
     film.load();
     if (document.body.dataset.state === 'opening') film.play().catch(rest);
   });
-  const arrived = fetch(film.dataset.src)
-    .then((res) => (res.ok ? res.blob() : Promise.reject()))
-    .then((file) => { film.src = URL.createObjectURL(file); })
-    .catch(direct)
+  const arrived = get(film.dataset.src)
+    .then((file) => { file ? film.src = URL.createObjectURL(file) : direct(); })
     .then(() => {
       film.preload = 'auto';
       film.load();
@@ -127,8 +150,17 @@
       loadAll();
       animate();
     });
+  let rescue = 0;
   function loadAll() {
     for (const img of document.images) img.loading = 'eager';
+    rescue ||= setTimeout(async () => {
+      for (const img of document.images) {
+        const file = !img.complete && await get(img.currentSrc || img.src, true);
+        if (!file || img.complete) continue;
+        img.removeAttribute('srcset');
+        img.src = URL.createObjectURL(file);
+      }
+    }, 4000);
   }
 
   let stuck = 0;
@@ -199,8 +231,8 @@
       const base = card.querySelector('img').getAttribute('src').replace('-1080.webp', '');
       const first = new Image();
       first.src = `${base}-start.webp`;
-      const clip = await fetch(`${base}.mp4`).then((res) => (res.ok ? res.blob() : null)).catch(() => null);
-      const ok = await first.decode().then(() => true, () => false);
+      const clip = await get(`${base}.mp4`);
+      const ok = await Promise.race([first.decode().then(() => true, () => false), new Promise((r) => setTimeout(r, 4000))]);
       if (!ok || (!clip && location.protocol !== 'file:')) continue;
 
       const v = document.createElement('video');
