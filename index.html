@@ -106,15 +106,26 @@
 
   /* ---------- Downloading ---------- */
   // Now and then a connection goes silent halfway. After a few seconds without
-  // a single byte, ask again; "omit" makes the browser open a new connection.
-  async function get(url, again = false) {
-    for (let n = again ? 1 : 0; n < 4; n++) {
-      const stop = new AbortController();
+  // a single byte, change to another way for everything that is still missing:
+  // a new connection ("omit" makes the browser open one), then GitHub's copy.
+  const ways = [
+    (path) => [path, { credentials: 'same-origin' }],
+    (path) => [path, { credentials: 'omit' }],
+    (path) => [`https://raw.githubusercontent.com/rajvardhan4/Nikita-Weds-Mayank/main/${path}`, { credentials: 'omit' }],
+  ];
+  const types = { webp: 'image/webp', mp4: 'video/mp4', m4a: 'audio/mp4' };
+  let way = 0;
+  let loading = false;
+  async function get(url) {
+    const path = url.slice(url.lastIndexOf('media/'));
+    for (let n = 0; n < 6; n++) {
+      const stop = new AbortController(), used = way;
       let timer = 0;
-      const alive = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), 3000 + 2000 * n); };
+      const alive = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), 3000 + 1000 * n); };
       try {
         alive();
-        const res = await fetch(url, { signal: stop.signal, credentials: n % 2 ? 'omit' : 'same-origin' });
+        const [from, how] = ways[used](path);
+        const res = await fetch(from, { ...how, signal: stop.signal });
         if (!res.ok) throw new Error(res.status);
         const parts = [];
         for (const body = res.body.getReader(); ;) {
@@ -123,10 +134,38 @@
           parts.push(value);
           alive();
         }
-        return new Blob(parts, { type: res.headers.get('content-type') });
-      } catch {} finally { clearTimeout(timer); }
+        return new Blob(parts, { type: types[path.split('.').pop()] });
+      } catch {
+        if (location.protocol === 'file:') return null;
+        if (way === used) way = (way + 1) % ways.length;
+        rescue();
+      } finally { clearTimeout(timer); }
     }
     return null;
+  }
+
+  // Bring in the pictures and the song that the browser itself is still waiting for.
+  let rescuing = false;
+  async function rescue() {
+    if (rescuing || !loading) return;
+    rescuing = true;
+    await Promise.all([...document.querySelectorAll('main img')].map(async (img) => {
+      if (img.complete && img.naturalWidth) return;
+      const from = img.currentSrc || img.src;
+      const file = from.startsWith('blob:') ? null : await get(from);
+      if (!file || (img.complete && img.naturalWidth)) return;
+      img.removeAttribute('srcset');
+      img.src = URL.createObjectURL(file);
+    }));
+    if (song.readyState < 3) {
+      const from = song.getAttribute('src');
+      const file = from.startsWith('blob:') ? null : await get(from);
+      if (file && song.readyState < 3) {
+        song.src = URL.createObjectURL(file);
+        if (wantMusic) play();
+      }
+    }
+    rescuing = false;
   }
 
   /* ---------- Gate ---------- */
@@ -150,17 +189,11 @@
       loadAll();
       animate();
     });
-  let rescue = 0;
   function loadAll() {
+    if (loading) return;
+    loading = true;
     for (const img of document.images) img.loading = 'eager';
-    rescue ||= setTimeout(async () => {
-      for (const img of document.images) {
-        const file = !img.complete && await get(img.currentSrc || img.src, true);
-        if (!file || img.complete) continue;
-        img.removeAttribute('srcset');
-        img.src = URL.createObjectURL(file);
-      }
-    }, 4000);
+    setTimeout(rescue, 4000);
   }
 
   let stuck = 0;
@@ -215,6 +248,8 @@
   // Every section shows its finished picture. When its clip has arrived and the
   // section is still out of sight, it is set back to the clip's first moment
   // ("cued") and plays on coming into view. Late or blocked clips change nothing.
+  const cards = [...document.querySelectorAll('.rest .card')].map((card) => (
+    [card, card.querySelector('img').getAttribute('src').replace('-1080.webp', '')]));
   async function animate() {
     if (calm || navigator.connection?.saveData) return;
     const near = new IntersectionObserver((seen) => {
@@ -227,19 +262,16 @@
       }
     }, { threshold: [0, 0.25] });
 
-    for (const card of document.querySelectorAll('.rest .card')) {
-      const base = card.querySelector('img').getAttribute('src').replace('-1080.webp', '');
-      const first = new Image();
-      first.src = `${base}-start.webp`;
-      const clip = await get(`${base}.mp4`);
-      const ok = await Promise.race([first.decode().then(() => true, () => false), new Promise((r) => setTimeout(r, 4000))]);
-      if (!ok || (!clip && location.protocol !== 'file:')) continue;
+    for (const [card, base] of cards) {
+      const local = location.protocol === 'file:';
+      const [clip, first] = local ? [] : await Promise.all([get(`${base}.mp4`), get(`${base}-start.webp`)]);
+      if (!local && !(clip && first)) continue;
 
       const v = document.createElement('video');
       v.muted = v.defaultMuted = v.playsInline = v.disableRemotePlayback = true;
       v.tabIndex = -1;
       v.setAttribute('aria-hidden', 'true');
-      v.poster = first.src;
+      v.poster = first ? URL.createObjectURL(first) : `${base}-start.webp`;
       v.preload = 'auto';
       v.src = clip ? URL.createObjectURL(clip) : `${base}.mp4`;
       v.addEventListener('ended', () => finish(card));
