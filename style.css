@@ -11,9 +11,8 @@
   --gold: #d9a85a;
   --pale: #fdf0cf;
   --ivory: #fbf0d9;
-  --ink: #220c1c;     /* these three are the lettering colours of the invitation video */
-  --plum: #220c1c;    /* the couple's names and the dates */
-  --brown: #533007;   /* the headings */
+  --ink: #19347a;     /* dark blue: the couple's names, the dates and all small text */
+  --brown: #533007;   /* the headings, as in the invitation video */
   /* Phones: the full width. Wide screens: a column. */
   --screen: 100vh;
   --w: min(100vw, max(56.25vh, 400px));
@@ -66,7 +65,7 @@ body:not([data-state="closed"]) .doors img:last-child { transform: rotateY(-82de
 }
 .title .ganesh { position: absolute; left: 50%; bottom: 100%; width: 12.5%; margin: 0 0 1.5% -6.25%; }
 .title p { color: var(--brown); font-size: calc(var(--w) * .045); }
-.title h1 { font-family: Names, Title, serif; font-size: calc(var(--w) * .172); line-height: 1; color: #19347a; margin-top: 2%; }
+.title h1 { font-family: Names, Title, serif; font-size: calc(var(--w) * .172); line-height: 1; color: #8a4b0c; margin-top: 2%; }
 .title h1 small { display: block; font-size: .42em; line-height: 1.35; }
 [data-state="closed"] .title { opacity: 0; transform: scale(.94); }
 
@@ -109,7 +108,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 .words { position: relative; z-index: 2; padding: 15% 6% 0; }
 .lotus { width: 44%; margin: 4% auto; }
 .when { display: flex; justify-content: center; align-items: center; gap: 4%; margin-top: 2%; color: var(--ink); font-size: calc(var(--w) * .053); line-height: 1.2; }
-.when b { position: relative; flex: none; width: calc(var(--w) * .27); font: 400 calc(var(--w) * .115)/1 Title, serif; color: var(--plum); }
+.when b { position: relative; flex: none; width: calc(var(--w) * .27); font: 400 calc(var(--w) * .115)/1 Title, serif; color: var(--ink); }
 .coin { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#fff6e0, #f6dfae); box-shadow: 0 0 0 calc(var(--w) * .008) #c98f33, 0 0 0 calc(var(--w) * .013) #f8e3ae, 0 6px 14px #7a3a3a55; }
 .when .coin { width: calc(var(--w) * .235); margin-bottom: calc(var(--w) * .025); } .when .coin i { inset: 0; padding-top: .08em; }
 .when svg { display: block; width: 100%; overflow: visible; }
@@ -127,9 +126,9 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 
 /* names */
 .names { background: #e7dccb; }
-.names h2 { color: var(--plum); font-size: calc(var(--w) * .118); white-space: nowrap; }
+.names h2 { color: var(--ink); font-size: calc(var(--w) * .118); white-space: nowrap; }
 .names .kin { margin-top: 1.5%; font-size: calc(var(--w) * .048); line-height: 1.4; }
-.names .weds { font: 400 calc(var(--w) * .075)/1 Title, serif; color: var(--plum); margin: 5% 0; display: flex; align-items: center; gap: 4%; }
+.names .weds { font: 400 calc(var(--w) * .075)/1 Title, serif; color: var(--ink); margin: 5% 0; display: flex; align-items: center; gap: 4%; }
 .names .weds::before, .names .weds::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, #b9812e00, #b9812e); }
 .names .weds::after { transform: scaleX(-1); }
 .names .scene { margin-top: 2%; }
@@ -157,7 +156,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 .scratch { position: relative; width: 74%; aspect-ratio: 1; margin: 6% auto 0; }
 .scratch::before { content: ""; position: absolute; inset: -4%; background: url(art/medal.svg) 50% / contain no-repeat; }
 .under { position: absolute; inset: 9.5%; border-radius: 50%; background: radial-gradient(#fff6e0, #f6dfae); color: var(--ink); display: grid; align-content: center; line-height: 1.15; }
-.under b { font: 400 calc(var(--w) * .235)/.95 Title, serif; color: var(--plum); }
+.under b { font: 400 calc(var(--w) * .235)/.95 Title, serif; color: var(--ink); }
 .under strong { font: 400 calc(var(--w) * .066)/1.15 Title, serif; }
 .scratch canvas { position: absolute; inset: 9%; width: 82%; height: 82%; border-radius: 50%; touch-action: none; cursor: grab; transition: opacity .7s; }
 .scratch.done canvas { opacity: 0; pointer-events: none; }
@@ -166,7 +165,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 .petal { position: absolute; left: 50%; top: 50%; width: 4.5%; aspect-ratio: 1; border-radius: 80% 10%; pointer-events: none; }
 .days { min-height: 2.6em; margin-top: 6%; font-size: calc(var(--w) * .055); }
 .days button { text-decoration: underline; text-underline-offset: .25em; min-height: 48px; padding: 0 1em; }
-.days b { font: 400 1.7em/1 Title, serif; color: var(--plum); }
+.days b { font: 400 1.7em/1 Title, serif; color: var(--ink); }
 
 /* haldi */
 .haldi { background: linear-gradient(#fdeecd, #fbe3a6 45%, #f3dcaf 75%, #ebd8b5); }
@@ -208,7 +207,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 /* pratibhoj */
 .feast { background: linear-gradient(#ddd5ee, #ecd3e3 34%, #fbd5cc 62%, #fee6c4 80%); color: var(--ink); }
 .feast .where { margin-top: 7%; font-size: calc(var(--w) * .05); }
-.feast .where b { display: block; font: 400 calc(var(--w) * .092)/1.2 Title, serif; color: #33343b; }
+.feast .where b { display: block; font: 400 calc(var(--w) * .092)/1.2 Title, serif; color: var(--ink); }
 .maps { display: inline-flex; align-items: center; gap: .5em; margin-top: 5%; min-height: 52px; padding: 0 1.4em; color: var(--ink); text-decoration: none; border-radius: 99px; background: linear-gradient(#fdf0cf, #f0cd8a); box-shadow: 0 0 0 3px #fff5e3, 0 0 0 5px #d9a85a; }
 .feast .scene { margin-top: 7%; }
 .feast { padding-bottom: 14%; }
