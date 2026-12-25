@@ -1,7 +1,7 @@
 @font-face { font-family: Title; src: url(art/title.woff2) format("woff2"); font-display: block; }
 @font-face { font-family: Title; src: url(art/hindi.woff2) format("woff2"); font-display: block; unicode-range: U+0900-097F; }
 @font-face { font-family: Title; src: url(art/digits.woff2) format("woff2"); font-display: block; unicode-range: U+0030-0039; }
-@font-face { font-family: Names; src: url(art/names.woff2) format("woff2"); font-display: block; }   /* the title font, lighter: only the letters of the opening names and the five functions */
+@font-face { font-family: Names; src: url(art/names.woff2) format("woff2"); font-display: block; }   /* the title font, lighter: only the letters of the greeting and the five functions */
 @font-face { font-family: Text; src: url(art/text.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 
 :root {
@@ -61,13 +61,11 @@ body:not([data-state="closed"]) .doors img:first-child { transform: rotateY(82de
 body:not([data-state="closed"]) .doors img:last-child { transform: rotateY(-82deg); }
 [data-state="open"] .doors { opacity: 0; visibility: hidden; transition: opacity .35s .15s, visibility 0s .5s; }
 .title {
-  position: absolute; z-index: 2; inset: calc(var(--h) * .235) 0 auto; text-align: center; color: var(--ink);
+  position: absolute; z-index: 2; inset: calc(var(--h) * .165) 0 auto; text-align: center; color: var(--ink);
   text-shadow: 0 0 12px #fff6e8, 0 0 4px #fff6e8; transition: opacity .4s .1s, transform .6s .1s cubic-bezier(.2,.7,.2,1);
 }
-.title .ganesh { position: absolute; left: 50%; bottom: 100%; width: 12.5%; margin: 0 0 1.5% -6.25%; }
-.title p { color: var(--brown); font-size: calc(var(--w) * .045); }
-.title h1 { font-family: Names, Title, serif; font-size: calc(var(--w) * .154); line-height: 1; color: #8a4b0c; margin-top: 2%; }
-.title h1 small { display: block; font-size: .42em; line-height: 1.35; }
+.title .ganesh { display: block; width: 25%; height: auto; margin: 0 auto; }
+.title h1 { font-family: Names, Title, serif; font-size: calc(var(--w) * .108); line-height: 1; color: #8a4b0c; margin-top: 5%; white-space: nowrap; }
 [data-state="closed"] .title { opacity: 0; transform: scale(.94); }
 
 .gate { position: absolute; inset: 0; z-index: 2; width: 100%; touch-action: manipulation; transition: opacity .4s, visibility 0s .4s; }
@@ -128,6 +126,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 /* names */
 .names { background: #e7dccb; }
 .names h2 { color: #14265f; font-size: calc(var(--w) * .102); white-space: nowrap; }
+.names .ask { margin: 0 -5%; font-size: calc(var(--w) * .0365); white-space: nowrap; }
 .names .kin { margin: 2% -5% 0; font-size: calc(var(--w) * .0365); line-height: 1.4; white-space: nowrap; }
 .names .weds { font: 400 calc(var(--w) * .075)/1 Title, serif; color: var(--ink); margin: 5% 0; display: flex; align-items: center; gap: 4%; }
 .names .weds::before, .names .weds::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, #b9812e00, #b9812e); }
