@@ -16,6 +16,7 @@
   const covered = matchMedia('(min-aspect-ratio: 1006/2000) and (max-aspect-ratio: 9/16)');
 
   const info = window.FILM;  // from media/film.js
+  let aim = 0;               // where the scroll position wants to be, in seconds
   let time = info.times[0];  // current place in the film, in seconds
   let shown = '';            // what is on the canvas now
   let tapped = false;
@@ -71,7 +72,7 @@
     let best = -1, least = Infinity;
     for (let i = info.gate + 1; i <= last; i++) {
       if (asked.has(i)) continue;
-      const ahead = info.times[i] - time;
+      const ahead = info.times[i] - Math.max(aim, info.times[info.gate]);
       const far = ahead < 0 ? -3 * ahead : ahead;
       if ((i - info.gate) % 5 && i !== last && far > 14) continue;
       const cost = (i - info.gate) % 5 && i !== last ? far : far / 6;
@@ -236,7 +237,7 @@
       more = true;
       if (time >= open) openDone();
     } else if (state === 'open') {
-      target = scrollTime();
+      target = aim = scrollTime();
       const at = frameAt(target), clean = nearest(Math.round(at));
       // Rest on a real picture, not on a blend of two.
       if (now - lastScroll > 140 || Math.abs(clean - at) > 5) target = info.times[clean];
