@@ -1,5 +1,5 @@
 *.mp4
-!media/*/gate.mp4
+!media/*/*.mp4
 .claude/
 .vercel/
 __pycache__/

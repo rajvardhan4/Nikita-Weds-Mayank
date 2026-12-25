@@ -31,12 +31,14 @@ CARDS = {
     "gate": GATE[0],
     "welcome": GATE[1],
     "names": 10.5,
-    "haldi": 17.8,
-    "mayra": 24.2,
-    "sangeet": 29.5,
-    "baraat": 33.6,
+    "haldi": 15.0,
+    "mayra": 23.6,
+    "sangeet": 28.6,
+    "baraat": 35.0,
     "pratibhoj": 41.0,
 }
+# Where each section's animation starts; it ends on the picture above.
+CLIPS = {"names": 6.05, "haldi": 11.8, "mayra": 18.88, "sangeet": 25.48, "baraat": 31.3, "pratibhoj": 37.68}
 # Birds fly past where the Google Maps button sits. They are gone from the
 # middle value of many moments: (section, top, bottom, from, to).
 CLEAR = ("pratibhoj", 0.745, 0.88, 38.8, 42.8)
@@ -69,11 +71,13 @@ def make_card(video, name, folder):
         card.resize((w, w * 16 // 9), Image.LANCZOS).save(folder / f"{name}-{w}.webp", quality=74, method=6)
 
 
-def make_gate(video, folder):
-    ffmpeg("-y", "-ss", GATE[0], "-to", GATE[1], "-i", video, "-an",
+def make_clip(video, name, start, end, folder):
+    ffmpeg("-y", "-ss", start, "-to", end, "-i", video, "-an",
            "-vf", "hqdn3d=2:1.5:3:3,scale=720:1280:flags=lanczos", "-c:v", "libx264", "-preset", "slow",
            "-crf", 29, "-profile:v", "high", "-pix_fmt", "yuv420p", "-map_metadata", -1,
-           "-movflags", "+faststart", folder / "gate.mp4")
+           "-movflags", "+faststart", folder / f"{name}.mp4")
+    if name in CLIPS:
+        frame(video, start).resize((720, 1280), Image.LANCZOS).save(folder / f"{name}-start.webp", quality=70, method=6)
 
 
 def make_song(video, folder):
@@ -85,7 +89,8 @@ def main(video):
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         with ThreadPoolExecutor(4) as pool:
-            jobs = [pool.submit(make_gate, video, tmp), pool.submit(make_song, video, tmp)]
+            jobs = [pool.submit(make_clip, video, "gate", *GATE, tmp), pool.submit(make_song, video, tmp)]
+            jobs += [pool.submit(make_clip, video, name, start, CARDS[name], tmp) for name, start in CLIPS.items()]
             jobs += [pool.submit(make_card, video, name, tmp) for name in CARDS]
             for job in jobs:
                 job.result()
