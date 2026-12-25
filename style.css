@@ -11,7 +11,9 @@
   --gold: #d9a85a;
   --pale: #fdf0cf;
   --ivory: #fbf0d9;
-  --ink: #3d0a14;
+  --ink: #220c1c;     /* these three are the lettering colours of the invitation video */
+  --plum: #220c1c;    /* the couple's names and the dates */
+  --brown: #533007;   /* the headings */
   /* Phones: the full width. Wide screens: a column. */
   --screen: 100vh;
   --w: min(100vw, max(56.25vh, 400px));
@@ -34,7 +36,7 @@ img { display: block; height: auto; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 
 h1, h2, .big { font: 400 1em/1.08 Title, "Noto Serif", serif; }
-h2 { font-size: calc(var(--w) * .18); color: var(--red); }
+h2 { font-size: calc(var(--w) * .18); color: var(--brown); }
 
 /* ---- Painted frame: the arch on top, its two posts down the sides ---- */
 .frame { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -64,8 +66,8 @@ body:not([data-state="closed"]) .doors img:last-child { transform: rotateY(-82de
 }
 .title .ganesh { position: absolute; left: 50%; bottom: 100%; width: 12.5%; margin: 0 0 1.5% -6.25%; }
 .title p { font-size: calc(var(--w) * .045); }
-.title h1 { font-family: Names, Title, serif; font-size: calc(var(--w) * .172); line-height: 1; color: var(--red); margin-top: 2%; }
-.title h1 small { display: block; font-size: .42em; line-height: 1.35; color: #94601a; }
+.title h1 { font-family: Names, Title, serif; font-size: calc(var(--w) * .172); line-height: 1; color: var(--plum); margin-top: 2%; }
+.title h1 small { display: block; font-size: .42em; line-height: 1.35; }
 [data-state="closed"] .title { opacity: 0; transform: scale(.94); }
 
 .gate { position: absolute; inset: 0; z-index: 2; width: 100%; touch-action: manipulation; transition: opacity .4s, visibility 0s .4s; }
@@ -107,7 +109,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 .words { position: relative; z-index: 2; padding: 15% 6% 0; }
 .lotus { width: 44%; margin: 4% auto; }
 .when { display: flex; justify-content: center; align-items: center; gap: 4%; margin-top: 2%; color: var(--ink); font-size: calc(var(--w) * .053); line-height: 1.2; }
-.when b { position: relative; flex: none; width: calc(var(--w) * .27); font: 400 calc(var(--w) * .115)/1 Title, serif; color: var(--red); }
+.when b { position: relative; flex: none; width: calc(var(--w) * .27); font: 400 calc(var(--w) * .115)/1 Title, serif; color: var(--plum); }
 .coin { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#fff6e0, #f6dfae); box-shadow: 0 0 0 calc(var(--w) * .008) #c98f33, 0 0 0 calc(var(--w) * .013) #f8e3ae, 0 6px 14px #7a3a3a55; }
 .when .coin { width: calc(var(--w) * .235); margin-bottom: calc(var(--w) * .025); } .when .coin i { inset: 0; padding-top: .08em; }
 .when svg { display: block; width: 100%; overflow: visible; }
@@ -125,9 +127,9 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 
 /* names */
 .names { background: #e7dccb; }
-.names h2 { font-size: calc(var(--w) * .118); white-space: nowrap; }
+.names h2 { color: var(--plum); font-size: calc(var(--w) * .118); white-space: nowrap; }
 .names .kin { margin-top: 1.5%; font-size: calc(var(--w) * .048); line-height: 1.4; }
-.names .weds { font: 400 calc(var(--w) * .075)/1 Title, serif; color: #9a6414; margin: 5% 0; display: flex; align-items: center; gap: 4%; }
+.names .weds { font: 400 calc(var(--w) * .075)/1 Title, serif; color: var(--plum); margin: 5% 0; display: flex; align-items: center; gap: 4%; }
 .names .weds::before, .names .weds::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, #b9812e00, #b9812e); }
 .names .weds::after { transform: scaleX(-1); }
 .names .scene { margin-top: 2%; }
@@ -151,11 +153,11 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 
 /* the date, under gold foil */
 .date { padding-bottom: 9%; background: url(art/jaal.svg) 50% 0 / calc(var(--w) * .2) var(--blush); color: var(--ink); }
-.date h2 { color: var(--red); font-size: calc(var(--w) * .1); }
+.date h2 { font-size: calc(var(--w) * .1); }
 .scratch { position: relative; width: 74%; aspect-ratio: 1; margin: 6% auto 0; }
 .scratch::before { content: ""; position: absolute; inset: -4%; background: url(art/medal.svg) 50% / contain no-repeat; }
 .under { position: absolute; inset: 9.5%; border-radius: 50%; background: radial-gradient(#fff6e0, #f6dfae); color: var(--ink); display: grid; align-content: center; line-height: 1.15; }
-.under b { font: 400 calc(var(--w) * .235)/.95 Title, serif; color: var(--red); }
+.under b { font: 400 calc(var(--w) * .235)/.95 Title, serif; color: var(--plum); }
 .under strong { font: 400 calc(var(--w) * .066)/1.15 Title, serif; }
 .scratch canvas { position: absolute; inset: 9%; width: 82%; height: 82%; border-radius: 50%; touch-action: none; cursor: grab; transition: opacity .7s; }
 .scratch.done canvas { opacity: 0; pointer-events: none; }
@@ -164,13 +166,12 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 .petal { position: absolute; left: 50%; top: 50%; width: 4.5%; aspect-ratio: 1; border-radius: 80% 10%; pointer-events: none; }
 .days { min-height: 2.6em; margin-top: 6%; font-size: calc(var(--w) * .055); }
 .days button { text-decoration: underline; text-underline-offset: .25em; min-height: 48px; padding: 0 1em; }
-.days b { font: 400 1.7em/1 Title, serif; color: var(--red); }
+.days b { font: 400 1.7em/1 Title, serif; color: var(--plum); }
 
 /* haldi */
 .haldi { background: linear-gradient(#fdeecd, #fbe3a6 45%, #f3dcaf 75%, #ebd8b5); }
 .haldi .toran { position: absolute; inset: 0 0 auto; width: 100%; mix-blend-mode: multiply; -webkit-mask: linear-gradient(#000 75%, #0000); mask: linear-gradient(#000 75%, #0000); }
 .haldi .words { padding-top: 36%; }
-.haldi h2 { color: #a84a10; }
 .haldi { --size: 45%; --wide: 66%; --back: -34%; }
 .court { position: relative; height: calc(var(--w) * 1.02); margin-top: -15%; background: linear-gradient(#0000 46%, #e9b96a 60%, #cf8f4a); }
 .court .ring-dance { bottom: 5%; }
@@ -184,7 +185,6 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 
 /* sangeet */
 .sangeet { background: url(art/jaal.svg) 50% 0 / calc(var(--w) * .2) #d9e9d8; color: var(--ink); padding-bottom: 12%; }
-.sangeet h2 { color: #1f6152; }
 .stage { --size: 44%; --wide: 66%; --back: -32%; position: relative; z-index: 2; width: 92%; margin: 8% auto 0; aspect-ratio: 1 / 1.24; border: calc(var(--w) * .012) solid #b9812e; border-radius: 50% 50% 0 0 / 24% 24% 0 0; overflow: hidden; background: linear-gradient(#e9a07a 50%, #d98a4e 58%, #a8452e); box-shadow: 0 0 0 calc(var(--w) * .012) #a02c46, 0 0 0 calc(var(--w) * .017) #d9a85a, 0 10px 24px #3d0a1444; }
 .stage .haveli { position: absolute; left: 0; top: 0; width: 100%; }
 .stage .band { position: absolute; left: 0; right: 0; top: 24%; display: flex; justify-content: space-around; padding: 0 3%; }
@@ -207,15 +207,14 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 
 /* pratibhoj */
 .feast { background: linear-gradient(#ddd5ee, #ecd3e3 34%, #fbd5cc 62%, #fee6c4 80%); color: var(--ink); }
-.feast h2 { color: #6b3a78; }
 .feast .where { margin-top: 7%; font-size: calc(var(--w) * .05); }
-.feast .where b { display: block; font: 400 calc(var(--w) * .092)/1.2 Title, serif; color: #6b3a78; }
+.feast .where b { display: block; font: 400 calc(var(--w) * .092)/1.2 Title, serif; color: #33343b; }
 .maps { display: inline-flex; align-items: center; gap: .5em; margin-top: 5%; min-height: 52px; padding: 0 1.4em; color: var(--ink); text-decoration: none; border-radius: 99px; background: linear-gradient(#fdf0cf, #f0cd8a); box-shadow: 0 0 0 3px #fff5e3, 0 0 0 5px #d9a85a; }
 .feast .scene { margin-top: 7%; }
 .feast { padding-bottom: 14%; }
 .end { background: #f6d9b8; color: var(--ink); }
 .end .bye { position: relative; z-index: 2; padding: 12% 6% 0; }
-.end .big { font-size: calc(var(--w) * .102); white-space: nowrap; color: var(--red); }
+.end .big { font-size: calc(var(--w) * .102); white-space: nowrap; color: var(--brown); }
 .jodhpur { position: relative; height: calc(var(--w) * .88); margin-top: -13%; background: linear-gradient(#f6d9b8, #fcd9a8 26%, #f9bf92 48%, #f0b679 66%); overflow: hidden; }
 .end .bye { padding-bottom: 10%; }
 .jodhpur .sun { position: absolute; left: 42%; top: 7%; width: 40%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#fff6cf 40%, #ffd873); box-shadow: 0 0 calc(var(--w) * .14) #ffe9a8; }
