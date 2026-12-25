@@ -127,7 +127,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 
 /* names */
 .names { background: #e7dccb; }
-.names h2 { color: #14265f; font-size: calc(var(--w) * .118); white-space: nowrap; }
+.names h2 { color: #14265f; font-size: calc(var(--w) * .102); white-space: nowrap; }
 .names .kin { margin: 2% -5% 0; font-size: calc(var(--w) * .0365); line-height: 1.4; white-space: nowrap; }
 .names .weds { font: 400 calc(var(--w) * .075)/1 Title, serif; color: var(--ink); margin: 5% 0; display: flex; align-items: center; gap: 4%; }
 .names .weds::before, .names .weds::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, #b9812e00, #b9812e); }
