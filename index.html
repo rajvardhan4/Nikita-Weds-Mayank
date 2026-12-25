@@ -17,55 +17,57 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" as="image" href="media/poster.webp">
+<link rel="preload" as="image" href="media/a65c9c25/gate-1080.webp" imagesrcset="media/a65c9c25/gate-720.webp 720w, media/a65c9c25/gate-1080.webp 1080w" imagesizes="(min-aspect-ratio: 3/4) 57vh, 100vw" fetchpriority="high">
+<link rel="preload" as="fetch" href="media/a65c9c25/gate.mp4" type="video/mp4" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css">
-<noscript><style>.stage,.gate,.sound,.hint{display:none}.details{all:revert;max-width:34rem;margin:0 auto;padding:2rem}.maps{all:revert;display:block;text-align:center}html,body{overflow:auto;height:auto}</style></noscript>
+<noscript><style>.gate,.sound,.hint{display:none!important}.rest{display:block!important}.welcome .open{display:block!important;opacity:1!important}</style></noscript>
 </head>
 <body data-state="closed">
 
-<canvas class="backdrop" width="18" height="32" aria-hidden="true"></canvas>
+<main>
+  <!-- The gate. After the tap its video plays once and rests on the open picture. -->
+  <header class="card welcome">
+    <img src="media/a65c9c25/gate-1080.webp" srcset="media/a65c9c25/gate-720.webp 720w, media/a65c9c25/gate-1080.webp 1080w" sizes="(min-aspect-ratio: 3/4) 57vh, 100vw" width="1080" height="1920" fetchpriority="high" alt="">
+    <video data-src="media/a65c9c25/gate.mp4" width="720" height="1280" muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+    <img class="open" src="media/a65c9c25/welcome-1080.webp" srcset="media/a65c9c25/welcome-720.webp 720w, media/a65c9c25/welcome-1080.webp 1080w" sizes="(min-aspect-ratio: 3/4) 57vh, 100vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Wedding Invitation">
+    <button class="gate" type="button" aria-label="Open the invitation">
+      <span class="ring" aria-hidden="true"></span>
+      <span class="label">Tap to open</span>
+    </button>
+  </header>
 
-<div class="stage" aria-hidden="true">
-  <img class="poster" src="media/poster.webp" alt="" width="810" height="1440">
-  <canvas class="film" width="810" height="1440"></canvas>
-</div>
+  <div class="rest">
+  <section class="card names">
+    <img src="media/a65c9c25/names-1080.webp" srcset="media/a65c9c25/names-720.webp 720w, media/a65c9c25/names-1080.webp 1080w" sizes="(min-aspect-ratio: 3/4) 57vh, 100vw" width="1080" height="1920" loading="lazy" decoding="async" alt="You are invited to the wedding of Nikita Kanwar, D/o Mr. Ratan Singh Chawda - Mrs. Shobha Kanwar, and Mayank Sisodiya, S/o Mr. Dilip Singh Sisodiya - Mrs. Vandana Kanwar. Monday, 25 January 2027.">
+  </section>
 
-<div class="scroller" tabindex="-1">
-  <div class="track"></div>
+  <section class="card haldi">
+    <img src="media/a65c9c25/haldi-1080.webp" srcset="media/a65c9c25/haldi-720.webp 720w, media/a65c9c25/haldi-1080.webp 1080w" sizes="(min-aspect-ratio: 3/4) 57vh, 100vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Together with our families: Haldi. Sunday, 24 January 2027, 9:00 AM.">
+  </section>
 
-  <!-- Same words as the film, for screen readers and for browsers without JavaScript. -->
-  <main class="details">
-    <h1>Wedding Invitation</h1>
-    <p>You are invited to the wedding of</p>
-    <h2>Nikita Kanwar</h2>
-    <p>D/o Mr. Ratan Singh Chawda - Mrs. Shobha Kanwar</p>
-    <p>&amp;</p>
-    <h2>Mayank Sisodiya</h2>
-    <p>S/o Mr. Dilip Singh Sisodiya - Mrs. Vandana Kanwar</p>
-    <p>Monday, 25 January 2027</p>
-    <h2>Together with our families</h2>
-    <ul>
-      <li>Haldi: Sunday, 24 January 2027, 9:00 AM</li>
-      <li>Mayra: Sunday, 24 January 2027, 1:30 PM</li>
-      <li>Sangeet: Sunday, 24 January 2027, 7:00 PM</li>
-      <li>Baraat Swaagat: Monday, 25 January 2027, 7:30 PM</li>
-      <li>Pratibhoj: Monday, 25 January 2027</li>
-    </ul>
-    <p>Kurja Resort, Balsamand, Mandor Road, Jodhpur</p>
-  </main>
-</div>
+  <section class="card mayra">
+    <img src="media/a65c9c25/mayra-1080.webp" srcset="media/a65c9c25/mayra-720.webp 720w, media/a65c9c25/mayra-1080.webp 1080w" sizes="(min-aspect-ratio: 3/4) 57vh, 100vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Together with our families: Mayra. Sunday, 24 January 2027, 1:30 PM.">
+  </section>
 
-<button class="gate" type="button" aria-label="Open the invitation">
-  <span class="ring" aria-hidden="true"></span>
-  <span class="label">Tap to open</span>
-</button>
+  <section class="card sangeet">
+    <img src="media/a65c9c25/sangeet-1080.webp" srcset="media/a65c9c25/sangeet-720.webp 720w, media/a65c9c25/sangeet-1080.webp 1080w" sizes="(min-aspect-ratio: 3/4) 57vh, 100vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Together with our families: Sangeet. Sunday, 24 January 2027, 7:00 PM.">
+  </section>
 
-<a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Kurja%20Resort%20Jodhpur%2C%20Balsamand%2C%20Mandore%2C%20Jodhpur&amp;query_place_id=ChIJP9Qi6-6TQTkRTpRV7wgRNYE" target="_blank" rel="noopener">
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.6 7-11.8a7 7 0 1 0-14 0c0 5.2 7 11.8 7 11.8z"/><circle cx="12" cy="9.6" r="2.5"/></svg>
-  <span>Open in Google Maps</span>
-</a>
+  <section class="card baraat">
+    <img src="media/a65c9c25/baraat-1080.webp" srcset="media/a65c9c25/baraat-720.webp 720w, media/a65c9c25/baraat-1080.webp 1080w" sizes="(min-aspect-ratio: 3/4) 57vh, 100vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Together with our families: Baraat Swaagat. Monday, 25 January 2027, 7:30 PM.">
+  </section>
+
+  <section class="card pratibhoj">
+    <img src="media/a65c9c25/pratibhoj-1080.webp" srcset="media/a65c9c25/pratibhoj-720.webp 720w, media/a65c9c25/pratibhoj-1080.webp 1080w" sizes="(min-aspect-ratio: 3/4) 57vh, 100vw" width="1080" height="1920" loading="lazy" decoding="async" alt="Together with our families: Pratibhoj. Monday, 25 January 2027. Kurja Resort, Balsamand, Mandor Road, Jodhpur.">
+    <a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Kurja%20Resort%20Jodhpur%2C%20Balsamand%2C%20Mandore%2C%20Jodhpur&amp;query_place_id=ChIJP9Qi6-6TQTkRTpRV7wgRNYE" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.6 7-11.8a7 7 0 1 0-14 0c0 5.2 7 11.8 7 11.8z"/><circle cx="12" cy="9.6" r="2.5"/></svg>
+      <span>Open in Google Maps</span>
+    </a>
+  </section>
+  </div>
+</main>
 
 <p class="hint" aria-hidden="true"><span>Scroll</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
 
@@ -75,8 +77,104 @@
   </svg>
 </button>
 
-<audio src="media/song.m4a" loop preload="none"></audio>
-<script src="media/film.js" defer></script>
-<script src="app.js" defer></script>
+<audio src="media/a65c9c25/song.m4a" loop preload="none"></audio>
+<script>
+/* Tapping the gate plays a short video of it opening, with the song. After that
+   this is an ordinary page: the browser does all the scrolling by itself. */
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const film = $('video');
+  const song = $('audio');
+  const sound = $('.sound');
+  const hint = $('.hint');
+  const state = (s) => { document.body.dataset.state = s; };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Music ---------- */
+  let wantMusic = false;
+  const play = () => song.play().catch(() => {});
+  function setMusic(on) {
+    wantMusic = on;
+    sound.setAttribute('aria-pressed', on);
+    on ? play() : song.pause();
+  }
+  sound.addEventListener('click', () => setMusic(!wantMusic));
+  document.addEventListener('visibilitychange', () => {
+    if (wantMusic) document.hidden ? song.pause() : play();
+  });
+
+  /* ---------- Gate ---------- */
+  // Fetch the whole video ahead of the tap. Phones ignore preload="auto" on
+  // mobile data, and a file already here starts at once.
+  const direct = () => { film.src = film.dataset.src; };
+  const arrived = fetch(film.dataset.src)
+    .then((res) => (res.ok ? res.blob() : Promise.reject()))
+    .then((file) => { film.src = URL.createObjectURL(file); })
+    .catch(direct)
+    .then(() => {
+      film.preload = 'auto';
+      film.load();
+      // Then the song and the pictures further down.
+      song.preload = 'auto';
+      loadAll();
+    });
+  function loadAll() {
+    for (const img of document.images) img.loading = 'eager';
+  }
+
+  let stuck = 0;
+  $('.gate').addEventListener('click', () => {
+    if (document.body.dataset.state !== 'closed') return;
+    state('opening');
+    setMusic(true);            // must run inside the tap, or phones block the sound
+    sound.hidden = false;
+    if (calm) return rest();
+    watch(2500);
+    arrived.then(() => film.play())
+      .catch(() => { direct(); return film.play(); })
+      .catch(rest);
+  });
+  // Never leave a guest waiting: if the video does not move, just open the page.
+  function watch(ms) {
+    clearTimeout(stuck);
+    stuck = setTimeout(rest, ms);
+  }
+  film.addEventListener('playing', () => {
+    film.classList.add('on');
+    $('.gate').classList.add('done');
+  });
+  film.addEventListener('timeupdate', () => {
+    if (!film.currentTime || film.ended) return;
+    watch(1500);
+    if (film.currentTime > 1.8) open();   // the doors are open, so let them scroll
+  });
+  film.addEventListener('ended', rest);
+
+  function open() {
+    if (document.body.dataset.state === 'open') return;
+    state('open');
+    if (scrollY < 30) hint.classList.add('show');
+  }
+  function rest() {
+    clearTimeout(stuck);
+    $('.gate').classList.add('done');
+    open();
+    loadAll();
+    const still = $('.open');
+    still.decode().catch(() => {}).then(() => still.classList.add('on'));
+  }
+  addEventListener('scroll', () => {
+    if (scrollY > 30) hint.classList.remove('show');
+  }, { passive: true });
+
+  /* ---------- A weak signal: ask again for pictures that did not arrive ---------- */
+  for (const img of document.images) {
+    let tries = 0;
+    const again = () => setTimeout(() => { img.src = img.src; }, Math.min(500 * 2 ** tries++, 8000));
+    img.addEventListener('error', again);
+    if (img.complete && !img.naturalWidth) again();
+  }
+})();
+</script>
 </body>
 </html>
