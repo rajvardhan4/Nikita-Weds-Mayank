@@ -32,9 +32,9 @@
 </defs></svg>
 <main>
   <header class="welcome">
-    <img class="closed" src="media/36d40897/gate-1080.webp" srcset="media/36d40897/gate-720.webp 720w, media/36d40897/gate-1080.webp 1080w" sizes="(min-aspect-ratio: 3/4) 57vh, 100vw" width="1080" height="1920" fetchpriority="high" alt="">
-    <video class="doors" src="media/36d40897/gate.mp4" width="720" height="1280" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
     <img class="opened" src="art/open.webp" width="1080" height="1920" alt="">
+    <img class="closed" src="media/36d40897/gate-1080.webp" srcset="media/36d40897/gate-720.webp 720w, media/36d40897/gate-1080.webp 1080w" sizes="(min-aspect-ratio: 3/4) 57vh, 100vw" width="1080" height="1920" fetchpriority="high" alt="">
+    <div class="doors" aria-hidden="true"><img src="art/door-l.webp" width="376" height="1698" alt=""><img src="art/door-r.webp" width="377" height="1698" alt=""></div>
     <div class="title">
       <img class="ganesh" src="art/ganesh.webp" width="340" height="490" alt="Shri Ganesh">
       <p>With the blessings of Shri Ganesh</p>
@@ -55,7 +55,7 @@
       <p class="weds up">weds</p>
       <div class="up"><h2>Mayank Sisodiya</h2><p class="kin">S/o Mr. Dilip Singh Sisodiya<br>&amp; Mrs. Vandana Kanwar</p></div>
     </div>
-    <div class="scene walk"><img src="art/elephant.webp" width="1050" height="528" loading="lazy" alt="Royal elephants walking through a garden"><video src="art/elephant.mp4" width="700" height="352" muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
+    <div class="scene walk"><img src="art/elephant.webp" width="1050" height="528" loading="lazy" alt="Royal elephants walking through a garden"><video src="art/elephant.mp4" poster="art/elephant-start.webp" width="700" height="352" muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
   </section>
 
   <section class="s haldi">
@@ -71,7 +71,7 @@
 
   <section class="s sangeet">
     <div class="words"><h2 class="up">Sangeet</h2><svg class="lotus up" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 24h72M148 24h72" stroke="#c4913a" stroke-width="2"/><circle cx="76" cy="24" r="3" fill="#c4913a"/><circle cx="144" cy="24" r="3" fill="#c4913a"/><g fill="#ec9ba4" stroke="#c4913a" stroke-width="1.5"><path d="M110 34C90 34 82 26 80 18C92 16 104 22 110 34zM110 34C130 34 138 26 140 18C128 16 116 22 110 34z"/><path d="M110 34C96 28 92 16 94 8C104 12 110 22 110 34zM110 34C124 28 128 16 126 8C116 12 110 22 110 34z"/><path d="M110 34C102 24 102 12 110 2C118 12 118 24 110 34z" fill="#f8c493"/></g></svg><p class="when up"><span>Sunday</span><b class="stop"><svg viewBox="0 0 100 92" aria-hidden="true"><use class="ring" href="#outline"/><use class="full" href="#heart"/></svg><i>24</i></b><span>7:00 PM</span></p><p class="up">January 2027</p></div>
-    <div class="stage up"><img src="art/dance.webp" width="880" height="1228" loading="lazy" alt="Women dancing at the Jodhpur court, a painting of 1725"><video src="art/dance.mp4" width="880" height="1228" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
+    <div class="stage up"><img src="art/dance.webp" width="880" height="1228" loading="lazy" alt="Women dancing at the Jodhpur court, a painting of 1725"><video src="art/dance.mp4" poster="art/dance.webp" width="880" height="1228" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video></div>
   </section>
 
   <section class="s baraat">
@@ -128,7 +128,6 @@
   });
 
   /* ---------- Gate ---------- */
-  const doors = $('.doors');
   let opened = false;
   function open() {
     if (opened) return;
@@ -144,11 +143,7 @@
     setMusic(true);            // must run inside the tap, or phones block the sound
     sound.hidden = false;
     if (calm) return open();
-    doors.addEventListener('playing', () => doors.classList.add('on'), { once: true });
-    doors.addEventListener('timeupdate', () => { if (doors.currentTime > 1.9) open(); });
-    doors.play().catch(open);
-    setTimeout(() => { if (!doors.currentTime) open(); }, 2000);   // never leave a guest waiting
-    setTimeout(open, 5000);
+    setTimeout(open, 1900);    // the doors turn by themselves (style.css), without a video
   });
   addEventListener('scroll', () => { if (scrollY > 30) hint.classList.remove('show'); }, { passive: true });
 
