@@ -1,7 +1,7 @@
 @font-face { font-family: Title; src: url(art/title.woff2) format("woff2"); font-display: block; }
 @font-face { font-family: Title; src: url(art/hindi.woff2) format("woff2"); font-display: block; unicode-range: U+0900-097F; }
 @font-face { font-family: Title; src: url(art/digits.woff2) format("woff2"); font-display: block; unicode-range: U+0030-0039; }
-@font-face { font-family: Names; src: url(art/names.woff2) format("woff2"); font-display: block; }   /* the title font, lighter: only the letters of the opening names */
+@font-face { font-family: Names; src: url(art/names.woff2) format("woff2"); font-display: block; }   /* the title font, lighter: only the letters of the opening names and the five functions */
 @font-face { font-family: Text; src: url(art/text.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 
 :root {
@@ -35,7 +35,8 @@ img { display: block; height: auto; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 
 h1, h2, .big { font: 400 1em/1.08 Title, "Noto Serif", serif; }
-h2 { font-size: calc(var(--w) * .18); color: var(--brown); }
+h2 { font-size: calc(var(--w) * .148); color: var(--brown); }
+:is(.haldi, .mayra, .sangeet, .baraat, .feast) h2 { font-family: Names, Title, serif; }
 
 /* ---- Painted frame: the arch on top, its two posts down the sides ---- */
 .frame { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -127,7 +128,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 /* names */
 .names { background: #e7dccb; }
 .names h2 { color: #14265f; font-size: calc(var(--w) * .118); white-space: nowrap; }
-.names .kin { margin-top: 1.5%; font-size: calc(var(--w) * .048); line-height: 1.4; }
+.names .kin { margin: 2% -5% 0; font-size: calc(var(--w) * .0365); line-height: 1.4; white-space: nowrap; }
 .names .weds { font: 400 calc(var(--w) * .075)/1 Title, serif; color: var(--ink); margin: 5% 0; display: flex; align-items: center; gap: 4%; }
 .names .weds::before, .names .weds::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, #b9812e00, #b9812e); }
 .names .weds::after { transform: scaleX(-1); }
@@ -192,7 +193,7 @@ body:not([data-state="closed"]) .gate { opacity: 0; visibility: hidden; pointer-
 
 /* baraat */
 .baraat { background: linear-gradient(#fbf0d9 40%, #f5d79a); }
-.baraat .words { padding-top: 43%; } .baraat h2 { font-size: calc(var(--w) * .15); }
+.baraat .words { padding-top: 43%; } .baraat h2 { font-size: calc(var(--w) * .13); }
 .baraat .frame::before, .baraat .frame::after { bottom: 0; }
 .ride { position: relative; z-index: 2; height: calc(var(--w) * 1.06); }
 .ride .fort { position: absolute; left: 0; bottom: 8%; width: 100%; opacity: .5; -webkit-mask: linear-gradient(#0000, #000 40%); mask: linear-gradient(#0000, #000 40%); }
