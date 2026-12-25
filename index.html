@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" as="font" type="font/woff2" href="art/rozha-hi.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="art/rozha.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="art/hindi.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="art/title.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 <noscript><style>.gate,.sound,.hint,.scratch canvas{display:none!important}.rest{display:block!important}.title{opacity:1!important}body{height:auto!important;overflow:auto!important}</style></noscript>
@@ -179,7 +179,7 @@
     ctx.fillStyle = '#5c0f1f';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `400 ${w * .12}px Rozha, serif`;
+    ctx.font = `400 ${w * .12}px Title, serif`;
     ctx.shadowColor = '#fbeec4'; ctx.shadowBlur = w * .03;
     for (let i = 0; i < 4; i++) ctx.fillText('Scratch here', w / 2, w / 2);
     ctx.shadowBlur = 0;
@@ -230,7 +230,7 @@
   }
   days.querySelector('button').addEventListener('click', reveal);
   new ResizeObserver(gild).observe(foil);
-  document.fonts?.load('40px Rozha', 'Scratch').then(() => { if (!cleared.size) { size = 0; gild(); } });
+  document.fonts?.load('40px Title', 'Scratch').then(() => { if (!cleared.size) { size = 0; gild(); } });
 
   /* ---------- A weak signal: ask again for pictures that did not arrive ---------- */
   for (const img of document.images) {
